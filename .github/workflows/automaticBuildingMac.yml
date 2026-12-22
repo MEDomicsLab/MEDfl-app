@@ -34,7 +34,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+          # No "cache: npm": package-lock.json is not committed (.gitignore)
 
       - name: Version from the tag
         id: version
