@@ -40,9 +40,9 @@ if [ -z "$MEDOMICS_PATH" ]; then
     # Debugging purposes : Get all the paths in Applications directory
     echo "Debug: Listing all applications in /Applications" >>$LOG_FILE
     ls -l /Applications >>$LOG_FILE
-    # Getting the requirements file from the git repository : https://raw.githubusercontent.com/MEDomics-UdeS/MEDomicsLab/refs/heads/medfl_standalone/pythonEnv/medfl_requirements.txt
+    # Getting the requirements file from the git repository : https://raw.githubusercontent.com/MEDomicsLab/MEDfl-app/refs/heads/main/pythonEnv/medfl_requirements.txt
     echo "Debug: Downloading requirements file from GitHub" >>$LOG_FILE
-    curl -fsSL https://raw.githubusercontent.com/MEDomics-UdeS/MEDomicsLab/refs/heads/medfl_standalone/pythonEnv/medfl_requirements.txt -o "$USER_HOME/Downloads/$REQUIREMENTS_FILE" >>$LOG_FILE 2>&1
+    curl -fsSL https://raw.githubusercontent.com/MEDomicsLab/MEDfl-app/refs/heads/main/pythonEnv/medfl_requirements.txt -o "$USER_HOME/Downloads/$REQUIREMENTS_FILE" >>$LOG_FILE 2>&1
     echo "Debug: Requirements file downloaded to $USER_HOME/Downloads/$REQUIREMENTS_FILE" >>$LOG_FILE
     REQUIREMENTS_FULL_PATH="$USER_HOME/Downloads/$REQUIREMENTS_FILE"
 else

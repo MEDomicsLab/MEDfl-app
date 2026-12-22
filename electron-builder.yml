@@ -82,5 +82,5 @@ afterPack: "build/afterPack.js" # Added from package.json
 publish:
   provider: github
   owner: "MEDomicsLab"
-  repo: "MEDomics"
+  repo: "MEDfl-app" # MEDfl standalone (was MEDomics)
   releaseType: "draft"

@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "author": "MEDomicsLab Team",
   "main": "app/background.js",
-  "repository": "https://github.com/MEDomicsLab/MEDomics",
+  "repository": "https://github.com/MEDomicsLab/MEDfl-app",
   "scripts": {
     "dev": "nextron",
     "dev:linux": "bash ./utilScripts/go_build.sh && nextron ",

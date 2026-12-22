@@ -17,9 +17,11 @@ exports.default = async function (context) {
   }
 
   require("dotenv").config()
+  // Only informative: signing is done by electron-builder (CSC_LINK, or the keychain). Without a certificate
+  // the app is ad-hoc signed (arm64) and users must remove the quarantine flag (sudo xattr -cr /Applications/MEDfl.app).
   const DEVELOPER_ID = process.env.DEVELOPER_ID_APP
   if (!DEVELOPER_ID) {
-    throw new Error("DEVELOPER_ID environment variable is not set")
+    console.warn("AfterPack: DEVELOPER_ID_APP is not set, the app will not be signed with a Developer ID (ad-hoc signature)")
   }
 
   try {
@@ -53,7 +55,8 @@ exports.default = async function (context) {
     } else if (fs.existsSync(nativeBinaryPath)) {
       console.log(`AfterPack: Using existing native binary ${nativeBinaryPath}`)
     } else {
-      throw new Error(`Neither prebuild tarballs nor native binary found for mongodb-client-encryption under ${mongodbModulePath}`)
+      // Optional module (MongoDB client-side encryption), not used by MEDfl: do not stop the build for it
+      console.warn(`AfterPack: Neither prebuild tarballs nor native binary found for mongodb-client-encryption under ${mongodbModulePath}`)
     }
 
     // Sign the native module
