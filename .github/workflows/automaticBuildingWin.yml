@@ -13,7 +13,9 @@ permissions:
   contents: write
 jobs:
   build-windows:
-    runs-on: windows-latest
+    # Windows Server 2022 (Visual Studio 2022): windows-latest is Windows Server 2025 with Visual Studio 18 (2026),
+    # which node-gyp does not recognize, so native modules without a prebuilt binary (@tensorflow/tfjs-node) fail to compile
+    runs-on: windows-2022
 
     steps:
       - name: Checkout code
