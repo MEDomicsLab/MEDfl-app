@@ -1,9 +1,16 @@
 name: MEDfl - Mac build and draft release
 # Push a tag starting with "m" to build, e.g.: git tag m1.0.0 && git push medfl m1.0.0
+# Also called by automaticBuilding.yml (tag "v*"), which makes one release for the 3 platforms.
 on:
   push:
     tags:
       - "m*"
+  workflow_call:
+    outputs:
+      version:
+        value: ${{ jobs.build-mac.outputs.VERSION }}
+      signed:
+        value: ${{ jobs.build-mac.outputs.SIGNED }}
 permissions:
   contents: write
 jobs:
@@ -40,8 +47,7 @@ jobs:
         id: version
         run: |
           TAG="${GITHUB_REF_NAME}"
-          VERSION="${TAG#m}"
-          VERSION="${VERSION#v}"
+          VERSION=$(echo "$TAG" | sed -E 's/^[A-Za-z]+//') # m1.0.0 or v1.0.0 -> 1.0.0
           if ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-+].*)?$'; then
             echo "::error::Tag '$TAG' must look like m1.2.3 (version: '$VERSION')"
             exit 1
@@ -116,9 +122,10 @@ jobs:
       VERSION: ${{ steps.version.outputs.VERSION }}
       SIGNED: ${{ env.HAS_SIGNING }}
 
-  # Draft GitHub release with the Mac files
+  # Draft GitHub release with the Mac files (only for an "m" tag; for "v" tags, automaticBuilding.yml publishes)
   publish:
     needs: [build-mac]
+    if: startsWith(github.ref_name, 'm')
     runs-on: ubuntu-latest
     steps:
       - name: Download the Mac files

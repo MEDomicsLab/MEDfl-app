@@ -1,5 +1,5 @@
 ---
-description: Set the federated server: rounds, client selection and aggregation.
+description: "Set the federated server: rounds, client selection and aggregation."
 ---
 
 # FL Strategy

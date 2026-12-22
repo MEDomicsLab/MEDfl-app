@@ -1,121 +1,98 @@
-name: Full build and publish with versioning
+name: MEDfl - Linux build and draft release
+# Push a tag starting with "u" to build, e.g.: git tag u1.0.0 && git push medfl u1.0.0
+# Also called by automaticBuilding.yml (tag "v*"), which makes one release for the 3 platforms.
 on:
   push:
     tags:
-      - "u*" # Push events to matching v*, i.e. v1.0, v20.15.10
+      - "u*"
+  workflow_call:
+    outputs:
+      version:
+        value: ${{ jobs.build-linux.outputs.VERSION }}
 permissions:
   contents: write
 jobs:
-  build-linux-ubuntu:
+  build-linux:
+    # Ubuntu 22.04: the .deb then works on Ubuntu 22.04 and later (glibc of the build machine)
     runs-on: ubuntu-22.04
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
         with:
-          submodules: recursive
+          go-version: "1.24"
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18.13
+          node-version: 22
+          # No "cache: npm": package-lock.json is not committed (.gitignore)
 
-      - name: Get tag name
+      - name: Version from the tag
+        id: version
         run: |
-          VERSION=${GITHUB_REF/refs\/tags\//}
-          NEW_VERSION="${VERSION}"
-          node -p "let pkg=require('./package.json'); pkg.version='$NEW_VERSION'; require('fs').writeFileSync('package.json', JSON.stringify(pkg, null, 2));"
-
-      - name: Print package.json
-        run: cat package.json
+          TAG="${GITHUB_REF_NAME}"
+          VERSION=$(echo "$TAG" | sed -E 's/^[A-Za-z]+//') # u1.0.0 or v1.0.0 -> 1.0.0
+          if ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-+].*)?$'; then
+            echo "::error::Tag '$TAG' must look like u1.2.3 (version: '$VERSION')"
+            exit 1
+          fi
+          node -e "const fs=require('fs');const p=require('./package.json');p.version='$VERSION';fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n')"
+          echo "VERSION=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Version: $VERSION"
 
       - name: Install dependencies
         run: npm install
 
-      - name: Setup Go
-        uses: actions/setup-go@v4
-        with:
-          go-version: 1.21
-
-      - name: Build go
-        run: |
-          cd go_server
-          go build main.go 
-          cd ..
-
-      - name: Prebuild libmongocrypt
-        run: bash ./utilScripts/libmongocrypt_prebuild.sh
-
+      # Same as npm run build:linux (Go server build + nextron build), with --publish never:
+      # the release is made by a publish job, not by electron-builder.
       - name: Build for Linux
-        run: npm run build:linux
-
-      - name: Get tag name
-        id: get-tag
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
         run: |
-          VERSION=${GITHUB_REF/refs\/tags\//}
-          echo "VERSION=${VERSION#v}" >> "$GITHUB_OUTPUT"
+          umask 022
+          bash ./utilScripts/build_preparation_linux.sh
+          npx nextron build --linux --publish never
+          ls -la build/dist
 
-      - name: Archive Linux
+      - name: Upload the Linux files
         uses: actions/upload-artifact@v4
         with:
-          name: linux-built-ubuntu
-          path: ./build/dist/MEDomics-${{ env.VERSION }}-linux.deb
+          name: linux-built
+          path: build/dist/MEDfl-${{ steps.version.outputs.VERSION }}-linux.deb
+          if-no-files-found: error
           compression-level: 0
-        env:
-          VERSION: ${{ steps.get-tag.outputs.VERSION }}
 
-  # Publish to GitHub
+    outputs:
+      VERSION: ${{ steps.version.outputs.VERSION }}
+
+  # Draft GitHub release with the Linux files (only for a "u" tag; for "v" tags, automaticBuilding.yml publishes)
   publish:
-    needs: [build-linux-ubuntu]
+    needs: [build-linux]
+    if: startsWith(github.ref_name, 'u')
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Download Linux Ubuntu
+      - name: Download the Linux files
         uses: actions/download-artifact@v4
         with:
-          name: linux-built-ubuntu
+          name: linux-built
 
-      - name: Install zip
-        run: sudo apt-get install zip
-
-      - name: Move files out of pythonEnv - to root
-        run: |
-          mv ./pythonEnv/requirements.txt ./requirements.txt
-          mv ./pythonEnv/requirements_mac.txt ./requirements_mac.txt
-          mv ./pythonEnv/conda_env_osx64.yml ./conda_env_osx64.yml
-          mv ./pythonEnv/create_conda_env_win.bat ./create_conda_env_win.bat
-          mv ./pythonEnv/create_conda_env_linux.sh ./create_conda_env_linux.sh
-          mv ./pythonEnv/create_conda_env_mac_yml.sh ./create_conda_env_mac_yml.sh
-          mv ./pythonEnv/create_conda_env_mac.sh ./create_conda_env_mac.sh
-          ls -R
-
-      - name: zip Linux
-        run: zip -r MEDomics-PythonEnv-linux.zip ./requirements.txt ./create_conda_env_linux.sh
-
-      - name: Get tag name
-        id: get-tag
-        run: |
-          VERSION=${GITHUB_REF/refs\/tags\//}
-          echo "VERSION=${VERSION#v}" >> "$GITHUB_OUTPUT"
-
-      - name: Publish to GitHub
-        uses: softprops/action-gh-release@v1
+      - name: Publish to GitHub (draft)
+        uses: softprops/action-gh-release@v2
+        env:
+          VERSION: ${{ needs.build-linux.outputs.VERSION }}
         with:
           files: |
-            ./MEDomics-${{ env.VERSION }}-linux.deb
-            ./MEDomics-PythonEnv-linux.zip
-          name: MEDomics-${{ env.VERSION }}
+            MEDfl-${{ env.VERSION }}-linux.deb
+          name: MEDfl-${{ env.VERSION }} (Linux)
           body: |
-            MEDomics-${{ env.VERSION }}
-            This is a full release of MEDomics. This release includes the MEDomics platform and the Python environment.
-            Refer to the [Documentation](https://medomicslab.gitbook.io/medomics-docs/)
-            ${{ github.ref }}
+            MEDfl ${{ env.VERSION }} for Linux (Ubuntu 22.04 or later, x86_64).
+            Install: `sudo apt install ./MEDfl-${{ env.VERSION }}-linux.deb`
+            On first start, MEDfl installs its Python environment and MongoDB in ~/.medfl-app.
+            Documentation: https://medomicslab.gitbook.io/medfl-app-docs
           draft: true
           prerelease: false
           token: ${{ secrets.GITHUB_TOKEN }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VERSION: ${{ steps.get-tag.outputs.VERSION }}

@@ -1,154 +1,98 @@
-name: Full build and publish with versioning
+name: MEDfl - Windows build and draft release
+# Push a tag starting with "w" to build, e.g.: git tag w1.0.0 && git push medfl w1.0.0
+# Also called by automaticBuilding.yml (tag "v*"), which makes one release for the 3 platforms.
 on:
   push:
     tags:
-      - "w*" # Push events to matching v*, i.e. v1.0, v20.15.10
+      - "w*"
+  workflow_call:
+    outputs:
+      version:
+        value: ${{ jobs.build-windows.outputs.VERSION }}
 permissions:
   contents: write
 jobs:
   build-windows:
     runs-on: windows-latest
-    env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
         with:
-          submodules: recursive
+          go-version: "1.24"
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18.13
+          node-version: 22
+          # No "cache: npm": package-lock.json is not committed (.gitignore)
 
-      - name: Get tag name
+      - name: Version from the tag
+        id: version
         shell: bash
         run: |
-          VERSION=${GITHUB_REF/refs\/tags\//} # Remove "refs/tags/" from the beginning of the tag name 
-          NEW_VERSION="${VERSION#w}"
-          node -p "let pkg=require('./package.json'); pkg.version='$NEW_VERSION'; require('fs').writeFileSync('package.json', JSON.stringify(pkg, null, 2));"
-
-      - name: Print package.json
-        run: Get-Content package.json
+          TAG="${GITHUB_REF_NAME}"
+          VERSION=$(echo "$TAG" | sed -E 's/^[A-Za-z]+//') # w1.0.0 or v1.0.0 -> 1.0.0
+          if ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+([-+].*)?$'; then
+            echo "::error::Tag '$TAG' must look like w1.2.3 (version: '$VERSION')"
+            exit 1
+          fi
+          node -e "const fs=require('fs');const p=require('./package.json');p.version='$VERSION';fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n')"
+          echo "VERSION=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Version: $VERSION"
 
       - name: Install dependencies
         run: npm install
 
-      - name: Setup Go
-        uses: actions/setup-go@v4
-        with:
-          go-version: 1.21
-
-      - name: Build go
-        run: |
-          cd go_server
-          go build main.go 
-          cd ..
-
-      - name: Prebuild libmongocrypt
-        run: bash ./utilScripts/libmongocrypt_prebuild.sh
-
+      # Same as npm run build:win (Go server build + nextron build), with --publish never:
+      # the release is made by a publish job, not by electron-builder. The .exe is not signed.
       - name: Build for Windows
-        run: npm run build:win
-
-      - name: Get tag name
-        id: get-tag
-        shell: bash
+        shell: cmd
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192
         run: |
-          VERSION=${GITHUB_REF/refs\/tags\//}
-          echo "VERSION=${VERSION#w}" >> "$GITHUB_OUTPUT"
+          call .\utilScripts\build_preparation_win.bat || exit /b 1
+          call npx nextron build --win --publish never || exit /b 1
+          dir build\dist
 
-      - name: Archive Windows
+      - name: Upload the Windows files
         uses: actions/upload-artifact@v4
         with:
           name: windows-built
-          path: ./build/dist/MEDomics-${{ env.VERSION }}-win.exe
+          path: build/dist/MEDfl-${{ steps.version.outputs.VERSION }}-win.exe
+          if-no-files-found: error
           compression-level: 0
-        env:
-          VERSION: ${{ steps.get-tag.outputs.VERSION }}
 
-      - name: Archive Windows blockmap
-        uses: actions/upload-artifact@v4
-        with:
-          name: windows-built-blockmap
-          path: ./build/dist/MEDomics-${{ env.VERSION }}-win.exe.blockmap
-          compression-level: 0
-        env:
-          VERSION: ${{ steps.get-tag.outputs.VERSION }}
+    outputs:
+      VERSION: ${{ steps.version.outputs.VERSION }}
 
-      - name: Archive Windows latest.yml file
-        uses: actions/upload-artifact@v4
-        with:
-          name: windows-built-latest
-          path: ./build/dist/latest.yml
-          compression-level: 0
-        env:
-          VERSION: ${{ steps.get-tag.outputs.VERSION }}
-
-  # Publish to GitHub
+  # Draft GitHub release with the Windows files (only for a "w" tag; for "v" tags, automaticBuilding.yml publishes)
   publish:
     needs: [build-windows]
+    if: startsWith(github.ref_name, 'w')
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Download Windows
+      - name: Download the Windows files
         uses: actions/download-artifact@v4
         with:
           name: windows-built
 
-      - name: Download Windows blockmap
-        uses: actions/download-artifact@v4
-        with:
-          name: windows-built-blockmap
-
-      - name: Download Windows latest.yml file
-        uses: actions/download-artifact@v4
-        with:
-          name: windows-built-latest
-
-      - name: Install zip
-        run: sudo apt-get install zip
-
-      - name: Move files out of pythonEnv - to root
-        run: |
-          mv ./pythonEnv/requirements.txt ./requirements.txt
-          mv ./pythonEnv/requirements_mac.txt ./requirements_mac.txt
-          mv ./pythonEnv/conda_env_osx64.yml ./conda_env_osx64.yml
-          mv ./pythonEnv/create_conda_env_win.bat ./create_conda_env_win.bat
-          mv ./pythonEnv/create_conda_env_linux.sh ./create_conda_env_linux.sh
-          mv ./pythonEnv/create_conda_env_mac_yml.sh ./create_conda_env_mac_yml.sh
-          mv ./pythonEnv/create_conda_env_mac.sh ./create_conda_env_mac.sh
-          ls -R
-
-      - name: zip Windows
-        run: zip -r MEDomics-PythonEnv-win.zip ./requirements.txt ./create_conda_env_win.bat
-
-      - name: Get tag name
-        id: get-tag
-        run: |
-          VERSION=${GITHUB_REF/refs\/tags\//}
-          echo "VERSION=${VERSION#w}" >> "$GITHUB_OUTPUT"
-
-      - name: Publish to GitHub
-        uses: softprops/action-gh-release@v1
+      - name: Publish to GitHub (draft)
+        uses: softprops/action-gh-release@v2
+        env:
+          VERSION: ${{ needs.build-windows.outputs.VERSION }}
         with:
           files: |
-            ./MEDomics-${{ env.VERSION }}-win.exe
-            ./MEDomics-${{ env.VERSION }}-win.exe.blockmap
-            ./latest.yml
-            ./MEDomics-PythonEnv-win.zip
-          name: MEDomics-${{ env.VERSION }}
+            MEDfl-${{ env.VERSION }}-win.exe
+          name: MEDfl-${{ env.VERSION }} (Windows)
           body: |
-            MEDomics-${{ env.VERSION }}
-            This is a full release of MEDomics. This release includes the MEDomics platform and the Python environment.
-            Refer to the [Documentation](https://medomicslab.gitbook.io/medomics-docs/)
-            ${{ github.ref }}
+            MEDfl ${{ env.VERSION }} for Windows 10/11 (x64).
+            The installer is not signed: if Windows shows "Windows protected your PC", click "More info" then "Run anyway".
+            On first start, MEDfl installs its Python environment and MongoDB.
+            Documentation: https://medomicslab.gitbook.io/medfl-app-docs
           draft: true
           prerelease: false
           token: ${{ secrets.GITHUB_TOKEN }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VERSION: ${{ steps.get-tag.outputs.VERSION }}
