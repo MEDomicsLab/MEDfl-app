@@ -1,129 +1,208 @@
-> ⚠️ **Important Notice:** This platform, formerly known as **MEDomicsLab**, is now called **MEDomics**.
+<p align="center">
+  <!-- TODO: header image (e.g. .github/assets/readme/MEDfl_Header.png) -->
+  <img src="" width="100%" alt="MEDfl: Federated Learning for Medicine / The Application">
+</p>
 
-# MEDomics platform: Integrative Modeling of Heterogeneous Data in Medicine
+<p align="center"><strong>A desktop application for federated learning in medical research.</strong></p>
 
-<div align="center">
+<p align="center">
+  <a href="https://github.com/MEDomicsLab/MEDfl-app/releases"><img src="https://img.shields.io/github/v/release/MEDomicsLab/MEDfl-app" alt="Release"></a>
+  <a href="https://github.com/MEDomicsLab/MEDfl-app/actions/workflows/automaticBuilding.yml"><img src="https://img.shields.io/github/actions/workflow/status/MEDomicsLab/MEDfl-app/automaticBuilding.yml?label=build" alt="Build"></a>
+  <a href="#supported-operating-systems"><img src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-blue" alt="Platforms"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/MEDomicsLab/MEDfl-app" alt="License"></a>
+</p>
+
+<!-- Equal insets center the borderless links and demo as a group on desktop. -->
+<div>
   <picture>
-    <img
-      width="200"
-      src="./resources/MEDomicsNewLogo.png"
-      alt="MEDomics logo white text"
-    />
+    <source media="(min-width: 1150px)" srcset=".github/assets/readme/layout-spacer.svg" width="15%" height="204">
+    <source media="(min-width: 850px)" srcset=".github/assets/readme/layout-spacer.svg" width="8%" height="204">
+    <img src=".github/assets/readme/layout-spacer.svg" align="left" width="0" height="0" alt="">
   </picture>
-</div>
-
-[![GitHub forks](https://img.shields.io/github/forks/MEDomics-UdeS/MEDomicsLab)]()
-[![GitHub stars](https://img.shields.io/github/stars/MEDomics-UdeS/MEDomicsLab)]()
-[![GitHub release](https://img.shields.io/github/release/MEDomics-UdeS/MEDomicsLab)]()
-[![GitHub license](https://img.shields.io/github/license/MEDomics-UdeS/MEDomicsLab)](https://opensource.org/license/gpl-3-0)
-[![Gitbook docs](https://img.shields.io/badge/GitBook-Documentation-lg?logo=gitbook&logoColor=white)](https://medomics-udes.gitbook.io/medomics-docs)
-[![YouTube Channel](https://img.shields.io/badge/YouTube-Channel-red?logo=youtube&logoColor=white)](https://www.youtube.com/@MEDomicsLab)
-[![Discord server](https://badgen.net/discord/members/ZbaGj8E6mP)](https://discord.com/invite/ZbaGj8E6mP)
-
-## Table of Contents 
-- [What is MEDomics?](#what-is-medomics)
-- [MEDomics Overview](#medomics-overview)
-- [MEDomics Components](#medomics-components)
-- [MEDomics in Action](#medomics-in-action)
-- [Installation and Usage](#installation-and-usage)
-  - [Explore Documentation](#explore-documentation)
-  - [Engage in MEDomics](#engage-in-medomics)
-- [Acknowledgement](#acknowledgement)
-
-
-## What is MEDomics?
-**MEDomics** is an open-source platform designed to advance medical AI by bridging clinical and computational research. It empowers clinicians to design experiments, enables computer scientists to customize and adapt them, and refines processes with a flexible backend. The platform offers multiple usage levels: intuitive built-in pipelines, customizable settings, automatic code generation, and modular Python libraries—enhancing collaboration and innovation across healthcare professionals and data scientists.
-
-## MEDomics Overview
-The **MEDomics** platform is focused on integrative modeling of heterogeneous medical data to support personalized treatments. The platform offers an environment for manipulating  heterogeneous medical data and developing predictive models to enable the characterization 
-of biological processes.
-
-<div align="center">
-  <picture width="600">
-    <img
-      width="600"
-      src="./resources/Overview.png"
-      alt="MEDomics overview"
-    />
+  <picture>
+    <source media="(min-width: 1150px)" srcset=".github/assets/readme/layout-spacer.svg" width="15%" height="204">
+    <source media="(min-width: 850px)" srcset=".github/assets/readme/layout-spacer.svg" width="8%" height="204">
+    <img src=".github/assets/readme/layout-spacer.svg" align="right" width="0" height="0" alt="">
   </picture>
+  <!-- TODO: animated demo of the interface (e.g. .github/assets/readme/medfl_gui.gif), in the three srcset/src below -->
+  <a href="">
+    <picture>
+      <source media="(min-width: 1150px)" srcset="" width="41%">
+      <source media="(min-width: 850px)" srcset="" width="43%">
+      <img src="" align="right" width="48%" alt="Animated demo of the MEDfl app interface">
+    </picture>
+  </a>
+  <br><br>
 </div>
 
-**The end-goal** is to give researchers the ability to leverage diverse 
-data types contributing to more personalized and effective treatment models **by enhancing the synergy between computer scientists and clinical researchers**, in particular, through the code generation feature that allows for the automatic generation of Python code from the graphically created pipelines as depicted below.
+<p>
+  <picture><img src=".github/assets/readme/book-open.svg" width="20" height="20" alt="" align="absmiddle"></picture>&nbsp;&nbsp;&nbsp;<a href="https://medomicslab.gitbook.io/medfl-app-docs">Documentation</a>
+</p>
 
-<div align="center">
-  <picture width="600">
-    <img
-      width="600"
-      src="./resources/CodeGenerationFeature.png"
-      alt="MEDomics code generation"
-    />
-  </picture>
-</div>
+<p>
+  <picture><img src=".github/assets/readme/package.svg" width="20" height="20" alt="" align="absmiddle"></picture>&nbsp;&nbsp;&nbsp;<a href="https://github.com/MEDomicsLab/MEDfl">MEDfl&nbsp;Python&nbsp;package</a>
+</p>
 
-## MEDomics Components
+<p>
+  <picture><img src=".github/assets/readme/app-window.svg" width="20" height="20" alt="" align="absmiddle"></picture>&nbsp;&nbsp;&nbsp;<a href="https://github.com/MEDomicsLab/MEDfl-app/releases">Download</a>
+</p>
 
-<div align="center">
-  <picture width="600">
-    <img
-      width="600"
-      src="./resources/Workflow.png"
-      alt="MEDomics workflow"
-    />
-  </picture>
-</div>
+<!-- TODO: add links to the website and the paper when they are available, e.g.:
+<p>
+  <picture><img src=".github/assets/readme/joss.svg" width="20" height="20" alt="" align="absmiddle"></picture>&nbsp;&nbsp;&nbsp;<a href="">Paper</a>
+</p>
+-->
 
-**MEDomics** uses a modular workflow, detailing how patient data is processed to develop and test predictive models for clinical use. The workflow consists of the following layers:
+<br clear="all">
 
-- **Design layer**: In this layer, various types of input data are integrated to support the analytical process. This includes DICOM images and tabular data in CSV format, such as time series and clinical text data from notes or reports. This layer uses the following modules:
+## <a id="table-of-contents"></a><img src=".github/assets/readme/list-tree.svg" width="28" height="28" alt="" align="absmiddle"> Table of Contents
+  * [Introduction](#introduction)
+  * [Installation](#installation)
+  * [Proofs of concept](#proofs-of-concept)
+  * [Documentation](#documentation)
+  * [Getting help](#getting-help)
+  * [Contributing](#contributing)
+  * [Citation](#citation)
+  * [License](#license)
 
-  - [Extraction Module](https://medomics-udes.gitbook.io/medomics-docs/tutorials/design/extraction-modules): performs feature extraction to identify critical characteristics—like radiomic features from medical images using the [MEDimage package](https://medimage.app). 
-  - [Input Module](https://medomics-udes.gitbook.io/medomics-docs/tutorials/design/input-module): used to process extracted data. It provides extensive functionalities including cleaning empty lines, merging tables, and removing correlated features. It also offers a tagging tool that allows users to organize dataset columns, and offers a graphical implementation of the [MEDprofiles package](https://github.com/MEDomics-UdeS/MEDprofiles) for patient data treatment and visualization.
-  - [Exploratory Module](https://medomics-udes.gitbook.io/medomics-docs/tutorials/design/exploratory-module): utilized to assess data characteristics visually or statistically, with tools like [Sweetviz](https://github.com/fbdesignpro/sweetviz), [D-Tale](https://github.com/man-group/dtale), and [ydata-profiling](https://github.com/ydataai/ydata-profiling).
+## <a id="introduction"></a><img src=".github/assets/readme/compass.svg" width="28" height="28" alt="" align="absmiddle"> Introduction
 
-- **Development Layer**: Once features have been extracted and treated, it enters the Development Layer, which includes key modules for model training and testing:
-  - [Learning Module](https://medomics-udes.gitbook.io/medomics-docs/tutorials/development/learning-module): allows users to experiment with different machine learning (ML) models to determine the best-performing algorithms for a given clinical endpoint. After model experimentation, the ML module can help finalize a model ready for evaluation and saves it under the MEDomics format: "*.medmodel*".
-  - [Evaluation Module](https://medomics-udes.gitbook.io/medomics-docs/tutorials/development/evaluation-module): enables model validation by testing it on new data and explaining its performance and outcomes using the [explainerdashboard package](https://github.com/oegedijk/explainerdashboard). For models that require distributed data sources for training, a graphical implementation of the [MEDfl package](https://github.com/MEDomics-UdeS/MEDfl) for simulated Federated Learning (FL) is included, allowing users to simulate federated learning experiments.
+The MEDfl app puts the [MEDfl Python package](https://github.com/MEDomicsLab/MEDfl) behind a graphical interface: federated learning experiments, from the first idea to a deployment across real hospitals, are designed and run from a single desktop app, without writing code.
 
-- **Deployment Layer** : After finalizing and evaluating a model, it’s ready to be used in the [Application Module](https://medomics-udes.gitbook.io/medomics-docs/tutorials/deployment/application-module). This module enables users to apply the trained model to new datasets or patient data, making it accessible for clinical use. Additionally, the standardized "*.medmodel*" format plays a crucial role in facilitating collaboration, allowing models to be shared seamlessly across teams and ensuring compatibility and ease of integration in diverse environments.
+Medical data is spread across many hospitals and research centres, and privacy laws, ethics rules and institutional policies usually keep it there. **Federated learning** brings the model to the data instead of the data to the model: each site trains the model on its own data, and only model updates and summary numbers leave the site. The patient data never moves.
 
-## MEDomics in Action
-Explore MEDomics's powerful features through the part two of the machine learning module tutorial. It highlights the intuitive interface and versatile tools available for data analysis and how it can be utilized.
+Setting up a federated study is still hard: it takes programming, networking and machine learning skills that most clinical research teams do not have in one place. MEDfl structures the work in three stages, **conceptualization**, **simulation** on a single computer, then **real-world experimentation** across sites, and the app lets you:
 
-<div align="center">
-  <p><a href="https://youtu.be/9vcAkIaAcxE?si=p9QIpL2XjQTSIfJ3">
-    <img
-      width="600"
-      src="./resources/LearningModuleTuto.png"
-      ref
-      alt="MEDomics learning tutorial part 2"
-    />
-  </a></p>
-</div>
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <img src=".github/assets/readme/workflow.svg" width="24" height="24" alt=""><br>
+      <b>Design experiments</b><br>
+      Build an experiment as a visual scene: dataset, network of sites, model and aggregation strategy.
+    </td>
+    <td width="33%" valign="top">
+      <img src=".github/assets/readme/flask-conical.svg" width="24" height="24" alt=""><br>
+      <b>Simulate</b><br>
+      Test the idea on your own computer, each site being a CSV file, and compare models and strategies.
+    </td>
+    <td width="33%" valign="top">
+      <img src=".github/assets/readme/network.svg" width="24" height="24" alt=""><br>
+      <b>Deploy on real sites</b><br>
+      Run the same experiment across real computers. Sites only run a small client script, and their data stays local.
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <img src=".github/assets/readme/sliders-horizontal.svg" width="24" height="24" alt=""><br>
+      <b>Tune and transfer</b><br>
+      Optimize hyperparameters, and start federated training from a pretrained model (transfer learning).
+    </td>
+    <td width="33%" valign="top">
+      <img src=".github/assets/readme/shield-check.svg" width="24" height="24" alt=""><br>
+      <b>Protect privacy</b><br>
+      Add differential privacy and measure what it costs in performance.
+    </td>
+    <td width="33%" valign="top">
+      <img src=".github/assets/readme/chart-line.svg" width="24" height="24" alt=""><br>
+      <b>Explain and evaluate</b><br>
+      Federated SHAP, threshold optimization and holdout tests, then compare and save the final models.
+    </td>
+  </tr>
+</table>
 
-## Installation and Usage
-[Get started here](https://medomics-udes.gitbook.io/medomics-docs/quick-start).
+> [!TIP]
+> In a real-world study, only the **coordinator** installs the app. The computers that hold a site's data run a small client script: see [Connecting client sites](https://medomicslab.gitbook.io/medfl-app-docs) in the documentation.
 
-![Operating systems supported by MEDomics](./resources/OSSystemsSupport.png)
+## <a id="installation"></a><img src=".github/assets/readme/package-open.svg" width="28" height="28" alt="" align="absmiddle"> Installation
 
-### Explore Documentation
-Detailed documentation for MEDomics can be found 
-[here](https://medomics-udes.gitbook.io/medomics-docs/).
+### <a id="desktop-installer"></a> Desktop installer (recommended)
 
-### Engage in MEDomics
-Explore our [contribution page](https://medomics-udes.gitbook.io/medomics-docs/contributing) for resources on contributing to the MEDomics platform and setting up your development environment.
+1. **[Download the MEDfl app](https://github.com/MEDomicsLab/MEDfl-app/releases)** for your operating system from GitHub Releases.
+2. Follow the [Quick start guide](https://medomicslab.gitbook.io/medfl-app-docs/quick-start) to install the app and get started.
 
-<img src="./resources/ContributingTools.png"/>
+#### <a id="supported-operating-systems"></a> Supported operating systems
 
-## Acknowledgement
+| Operating system | Installer |
+| --- | --- |
+| Windows 10 or 11 (64-bit) | `.exe` |
+| Ubuntu 22.04 or later (64-bit) | `.deb` |
+| macOS (Apple silicon) | `.pkg` (recommended) or `.dmg` |
 
-This project relies on the following open-source packages, and we are grateful to their developers:
+> [!NOTE]
+> The installers are not signed yet. On **Windows**, if *Windows protected your PC* appears, click **More info**, then **Run anyway**. On **macOS**, allow the installer in **System Settings → Privacy & Security → Open Anyway**, then after installing run `sudo xattr -cr /Applications/MEDfl.app` in the Terminal.
 
-<div align="center">
-  <picture width="600">
-    <img
-      src="./resources/PackagesUsed-NoBG.png"
-      alt="MEDomics workflow"
-    />
-  </picture>
-</div>
+#### <a id="requirements"></a> Requirements
+
+- A 64-bit operating system from the list above, and an administrator account.
+- About 10 GB of free disk space for the app, its Python environment and its database, plus your data.
+- An internet connection on first launch: the app downloads its own Python 3.9 environment (with MEDfl) into `~/.medfl-app/python`, and MongoDB. No Python installation is needed beforehand.
+
+### <a id="run-from-source"></a> Run from source
+
+<details>
+<summary>Build and run locally, including development setup and installer builds</summary>
+
+
+Prerequisites: [Git](https://git-scm.com/), [Node.js 18 or later](https://nodejs.org/) and [Go 1.22 or later](https://go.dev/doc/install) ([Go 1.24 or later on macOS](https://go.dev/doc/install)). Native npm packages also need the C++ build tools: the *Desktop development with C++* workload of Visual Studio on Windows, `xcode-select --install` on macOS, `build-essential` on Linux.
+
+```bash
+git clone https://github.com/MEDomicsLab/MEDfl-app.git
+cd MEDfl-app
+
+# 1. JavaScript dependencies
+npm install
+
+# 2. Go server (rebuild it after any change to go_server/)
+bash utilScripts/pack_GO_linux.sh      # Linux
+bash utilScripts/pack_GO_mac.sh        # macOS
+.\utilScripts\pack_GO.bat              # Windows
+
+# 3. Start the app in development mode
+npm run dev
+```
+
+**Python environment:** on first launch, the setup dialog installs Python 3.9 and the packages listed in [`pythonEnv/medfl_requirements.txt`](pythonEnv/medfl_requirements.txt) (MEDfl included), as well as MongoDB. No Conda is needed: do not use the `pythonEnv/create_conda_env_*` scripts, which install the requirements of the full MEDomics platform.
+
+To build the installers yourself, run `npm run build:win`, `npm run build:linux` or `npm run build:mac` on the matching operating system. The files are written to `build/dist/`. The GitHub Actions workflows build them on tags: `w*` (Windows), `u*` (Linux), `m*` (macOS), or `v*` for all three in one release.
+
+</details>
+
+## <a id="proofs-of-concept"></a><img src=".github/assets/readme/flask-conical.svg" width="28" height="28" alt="" align="absmiddle"> Proofs of concept
+
+New to the MEDfl app? Two guided studies are available in the [documentation](https://medomicslab.gitbook.io/medfl-app-docs):
+
+- **Getting Started PoC: MEDfl in two clients.** A first tour of about an hour: the same small XGBoost experiment run twice, in **simulation** on your computer, then in the **real world** on two computers, with all the post-training options (federated SHAP, threshold optimization, holdout test, saved model).
+- **Mortality Prediction PoC.** A complete study of in-hospital mortality prediction across **nine simulated hospitals**: transfer learning from a pretrained centralized model, a decision threshold chosen with Youden's J, a test on an independent holdout dataset, comparison with reference models, and optionally differential privacy and a real-world run.
+
+## <a id="documentation"></a><img src=".github/assets/readme/book-open.svg" width="28" height="28" alt="" align="absmiddle"> Documentation
+
+- [MEDfl app documentation](https://medomicslab.gitbook.io/medfl-app-docs), with the [Quick start](https://medomicslab.gitbook.io/medfl-app-docs/quick-start), the key concepts of federated learning, and step-by-step tutorials for simulation and real-world experiments
+- [MEDfl Python package](https://github.com/MEDomicsLab/MEDfl), also on [PyPI](https://pypi.org/project/MEDfl/)
+- The MEDfl app is the standalone version of the federated learning module of the [MEDomics platform](https://github.com/MEDomicsLab/MEDomics)
+
+## <a id="getting-help"></a><img src=".github/assets/readme/life-buoy.svg" width="28" height="28" alt="" align="absmiddle"> Getting help
+
+- **Bugs and feature requests**: open an issue on [GitHub Issues](https://github.com/MEDomicsLab/MEDfl-app/issues).
+- **Questions and discussion**: join the [MEDomics Discord](https://discord.gg/ZbaGj8E6mP).
+
+## <a id="contributing"></a><img src=".github/assets/readme/handshake.svg" width="28" height="28" alt="" align="absmiddle"> Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## <a id="citation"></a><img src=".github/assets/readme/quote.svg" width="28" height="28" alt="" align="absmiddle"> Citation
+
+If you use MEDfl in your research, please cite it using:
+
+<!-- TODO: replace with the MEDfl reference (paper, DOI) when it is available -->
+```bibtex
+@misc{sahbi2026medfl,
+  title  = {{MEDfl}: Federated Learning for Medicine},
+  author = {Sahbi, Ouael and others},
+  year   = {2026},
+  url    = {https://github.com/MEDomicsLab/MEDfl}
+}
+```
+
+## <a id="license"></a><img src=".github/assets/readme/scale.svg" width="28" height="28" alt="" align="absmiddle"> License
+
+The MEDfl app is released under the [GNU General Public License v3.0](LICENSE).
