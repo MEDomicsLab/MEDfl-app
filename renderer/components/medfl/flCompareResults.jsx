@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react"
-import ReactEcharts from "echarts-for-react"
+import ReactEcharts from "./ThemedECharts"
 import { MultiSelect } from "primereact/multiselect"
 
 const FlCompareResults = ({ data }) => {

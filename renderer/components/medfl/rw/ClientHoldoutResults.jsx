@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react"
-import ReactECharts from "echarts-for-react"
+import ReactECharts from "../ThemedECharts"
 import { Card } from "react-bootstrap"
 import { DataTable } from "primereact/datatable"
 import { Column } from "primereact/column"
@@ -120,14 +120,14 @@ const ClientDotPlot = ({ rows, metric, pooledValue }) => {
           markLine: Number.isFinite(pooledValue)
             ? {
                 symbol: "none",
-                lineStyle: { type: "dashed", color: "#374151", width: 2 },
+                lineStyle: { type: "dashed", color: "#6b7280", width: 2 },
                 // badge above the line (the y axis is inverted: its start is at the top)
                 label: {
                   formatter: `Pooled ${metric.label}: ${format(pooledValue)}`,
                   position: "start",
                   distance: 6,
                   color: "#ffffff",
-                  backgroundColor: "#374151",
+                  backgroundColor: "#4b5563",
                   fontSize: 13,
                   fontWeight: "bold",
                   padding: [4, 8],

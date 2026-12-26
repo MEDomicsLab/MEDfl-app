@@ -241,20 +241,20 @@ export default function MEDflClientsPage({ pageId, configPath = "" }) {
         <LegendItem color="#21965350" border="1px solid #219653" label="Server" radius={10} />
         <LegendItem color="#27ae60" border="1px solid #219653" label="Online client" />
         <LegendItem color="#e74c3c" border="1px dashed #e74c3c" label="Offline / Needs update" />
-        <LegendItem color="#f8f9fa" border="0.5px solid #dee2e6" label="Internal client" />
+        <LegendItem color="#f8f9fa" border="0.5px solid var(--border-color)" label="Internal client" />
         <LegendItem color="transparent" border="0.5px solid #95a5a6" label="Expired" />
         <LegendItem color="transparent" border="0.5px dashed #e74c3c" label="External (with icon)" />
       </div>
       {loading ? (
         <div style={{ display: "flex", gap: 16 }}>
-          <div style={{ width: 700, height: 500, boxShadow: "0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1)", border: "1px solid #e9ecef", borderRadius: 8 }}></div>
+          <div style={{ width: 700, height: 500, boxShadow: "0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1)", border: "1px solid var(--border-color)", borderRadius: 8 }}></div>
           {selected && (
             <div
               style={{
                 width: 460,
                 borderRadius: 8,
                 boxShadow: "0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1)",
-                border: "1px solid #e9ecef"
+                border: "1px solid var(--border-color)"
               }}
             ></div>
           )}
@@ -266,7 +266,7 @@ export default function MEDflClientsPage({ pageId, configPath = "" }) {
           <div style={{ display: "flex", gap: 16, marginBottom: 16 }}>
             <div
               className=""
-              style={{ position: "relative", width: 700, height: 520, boxShadow: "0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1)", border: "1px solid #e9ecef", borderRadius: 8 }}
+              style={{ position: "relative", width: 700, height: 520, boxShadow: "0 4px 6px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.1)", border: "1px solid var(--border-color)", borderRadius: 8 }}
             >
               <button
                 className="btn"

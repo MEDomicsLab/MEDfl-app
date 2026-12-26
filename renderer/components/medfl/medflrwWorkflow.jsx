@@ -1371,7 +1371,7 @@ const MedflrwWorkflow = ({ setWorkflowType, workflowType, mode = "fl" }) => {
                 />
                 <Button icon="pi pi-refresh" rounded outlined severity="secondary" tooltip="Refresh the network" tooltipOptions={{ position: "bottom" }} onClick={() => loadNetwork(true)} />
                 {networkSummary && (
-                  <div className="d-flex align-items-center gap-2 small text-muted bg-white rounded px-2" style={{ border: "1px solid #dee2e6" }}>
+                  <div className="d-flex align-items-center gap-2 small text-muted bg-white rounded px-2" style={{ border: "1px solid var(--border-color)" }}>
                     {networkSummary.error ? (
                       <span className="text-danger">{networkSummary.error}</span>
                     ) : (

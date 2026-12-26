@@ -55,7 +55,7 @@ const EmailSection = ({ show, onHide, script, os }) => {
 
   const styles = {
     container: {
-      backgroundColor: "#ffffff",
+      backgroundColor: "var(--surface)",
       borderRadius: "8px",
       boxShadow: "0 4px 12px rgba(0, 0, 0, 0.08)",
       border: "1px solid #eaeaea",
@@ -70,7 +70,7 @@ const EmailSection = ({ show, onHide, script, os }) => {
       alignItems: "center",
       marginBottom: "1.5rem",
       paddingBottom: "0.75rem",
-      borderBottom: "1px solid #f0f0f0"
+      borderBottom: "1px solid var(--border-color)"
     },
     title: {
       fontSize: "1.25rem",
@@ -91,14 +91,14 @@ const EmailSection = ({ show, onHide, script, os }) => {
       display: "block",
       marginBottom: "0.5rem",
       fontWeight: "500",
-      color: "#333",
+      color: "var(--text-primary)",
       fontSize: "0.9rem"
     },
     input: {
       width: "100%",
       padding: "0.5rem",
-      backgroundColor: "#fff",
-      border: "1px solid #ddd",
+      backgroundColor: "var(--surface)",
+      border: "1px solid var(--border-color)",
       borderRadius: "4px",
       fontSize: "0.9rem",
       transition: "border-color 0.2s"
@@ -106,8 +106,8 @@ const EmailSection = ({ show, onHide, script, os }) => {
     textarea: {
       width: "100%",
       padding: "0.75rem",
-      backgroundColor: "#fff",
-      border: "1px solid #ddd",
+      backgroundColor: "var(--surface)",
+      border: "1px solid var(--border-color)",
       borderRadius: "4px",
       fontSize: "0.9rem",
       minHeight: "120px",
@@ -123,8 +123,8 @@ const EmailSection = ({ show, onHide, script, os }) => {
       display: "inline-flex",
       alignItems: "center",
       padding: "0.5rem 1rem",
-      backgroundColor: "#f8f9fa",
-      border: "1px solid #ddd",
+      backgroundColor: "var(--surface-alt)",
+      border: "1px solid var(--border-color)",
       borderRadius: "4px",
       cursor: "pointer",
       fontSize: "0.85rem",
@@ -165,7 +165,7 @@ const EmailSection = ({ show, onHide, script, os }) => {
       display: "flex",
       alignItems: "center",
       padding: "0.75rem",
-      backgroundColor: "#f8f9fa",
+      backgroundColor: "var(--surface-alt)",
       borderRadius: "4px",
       marginTop: "1rem",
       border: "1px dashed #ddd"

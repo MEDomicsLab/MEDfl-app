@@ -58,7 +58,7 @@ export default function ConnectedWSAgents({ groupId, agents = [], selectedMap = 
     <div
       className="d-flex flex-column gap-2 mt-3 p-3 rounded shadow-sm"
       style={{
-        background: "#fff",
+        background: "var(--surface)",
         border: "1px solid #e5e7eb",
         borderRadius: "6px",
         color: "#2c3e50"

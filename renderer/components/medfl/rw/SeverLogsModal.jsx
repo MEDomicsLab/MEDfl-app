@@ -582,15 +582,15 @@ const ServerLogosModal = ({ show, onHide, nodes, onSaveScean, setRunServer, conf
 
   const styles = {
     logsContainer: {
-      backgroundColor: "#f8f9fa",
+      backgroundColor: "var(--surface-alt)",
       borderRadius: "8px",
-      border: "1px solid #e9ecef",
+      border: "1px solid var(--border-color)",
       overflow: "hidden"
     },
     logsHeader: {
       padding: "1rem",
-      backgroundColor: "#f8f9fa",
-      borderBottom: "1px solid #e9ecef",
+      backgroundColor: "var(--surface-alt)",
+      borderBottom: "1px solid var(--border-color)",
       fontWeight: "500"
     },
     logsContent: {
@@ -600,11 +600,11 @@ const ServerLogosModal = ({ show, onHide, nodes, onSaveScean, setRunServer, conf
       padding: "1rem",
       fontFamily: "monospace",
       fontSize: "0.85rem",
-      backgroundColor: "#fff"
+      backgroundColor: "var(--surface)"
     },
     logEntry: {
       padding: "0.25rem 0",
-      borderBottom: "1px solid #f0f0f0"
+      borderBottom: "1px solid var(--border-color)"
     }
   }
 
@@ -1026,7 +1026,7 @@ const ServerLogosModal = ({ show, onHide, nodes, onSaveScean, setRunServer, conf
                       </div>
                     ))
                   ) : (
-                    <div style={{ color: "#6c757d", fontStyle: "italic" }}>No logs yet. Start the server to see activity...</div>
+                    <div style={{ color: "var(--text-secondary)", fontStyle: "italic" }}>No logs yet. Start the server to see activity...</div>
                   )}
                 </div>
               </div>

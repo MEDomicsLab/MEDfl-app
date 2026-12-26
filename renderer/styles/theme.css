@@ -5,7 +5,8 @@
   --bg-tertiary: #e9ecef;
   --text-primary: #212529;
   --text-secondary: #6c757d;
-  --text-muted: #adb5bd;
+  /* #adb5bd was 2.1:1 on white, too pale for text */
+  --text-muted: #6c757d;
   --border-color: #dee2e6;
   --border-color-light: #f1f3f4;
   --sidebar-bg: #ffffff;
@@ -28,38 +29,98 @@
   --warning: #ffc107;
   --danger: #dc3545;
   --info: #0dcaf0;
+  --link: #0d6efd;
+  --accent: #0d6efd;
+  --accent-soft: rgba(13, 110, 253, 0.1);
+  /* Surfaces used by the MEDfl panels (same values as before in light mode) */
+  --surface: #ffffff;
+  --surface-alt: #f8f9fa;
+  --surface-muted: #f1f5f9;
+  --log-bg: #ffffff;
+  --log-text: #212529;
+  --chart-text: #333333;
+  --chart-axis: #6e7079;
+  --chart-grid: #e0e6f1;
+  --success-soft: #d1e7dd;
+  /* Data kinds of the post-training panel */
+  --kind-training: #0d6efd;
+  --kind-training-bg: #e7f1ff;
+  --kind-training-solid: #0d6efd;
+  --kind-holdout: #b45309;
+  --kind-holdout-bg: #fff4e5;
+  --kind-holdout-solid: #b45309;
+  --kind-output: #198754;
+  --kind-output-bg: #e8f5ee;
+  --kind-output-solid: #198754;
 }
 
 [data-theme="dark"] {
-  /* Dark theme variables */
-  --bg-primary: #1a1a1a;
-  --bg-secondary: #2d2d2d;
-  --bg-tertiary: #404040;
-  --text-primary: #ffffff;
-  --text-secondary: #b3b3b3;
-  --text-muted: #8d8d8d;
-  --border-color: #404040;
+  /* Dark theme variables: neutral greys, in tune with the sidebars (#313131 to #3a3a3a).
+     Contrast (WCAG): text 11-12:1, secondary 6-7:1, muted >= 4.6:1, input borders >= 3.2:1 */
+  --bg-primary: #242424;
+  --bg-secondary: #2c2c2c;
+  --bg-tertiary: #363636;
+  --text-primary: #e6e6e6;
+  --text-secondary: #adadad;
+  --text-muted: #a0a0a0;
+  --border-color: #474747;
   --border-color-light: #333333;
   --sidebar-bg: #2d2d2d;
   --sidebar-text: #ffffff;
   --sidebar-hover: #404040;
   --sidebar-active: #4a4a4a;
-  --button-bg: #0d6efd;
+  --button-bg: #2f6fde;
   --button-text: #ffffff;
-  --button-hover: #0b5ed7;
-  --card-bg: #2d2d2d;
-  --card-border: #404040;
-  --input-bg: #2d2d2d;
-  --input-border: #404040;
-  --input-focus: #0d6efd;
-  --shadow: rgba(0, 0, 0, 0.3);
-  --shadow-hover: rgba(0, 0, 0, 0.5);
-  --terminal-bg: #1a1a1a;
-  --terminal-text: #ffffff;
-  --success: #20c997;
-  --warning: #ffc107;
-  --danger: #dc3545;
-  --info: #0dcaf0;
+  --button-hover: #255ec4;
+  --card-bg: #2c2c2c;
+  --card-border: #474747;
+  --input-bg: #1f1f1f;
+  --input-border: #808080;
+  --input-focus: #6ea8fe;
+  --shadow: rgba(0, 0, 0, 0.45);
+  --shadow-hover: rgba(0, 0, 0, 0.6);
+  --terminal-bg: #1b1b1b;
+  --terminal-text: #e6e6e6;
+  --success: #3ccf91;
+  --warning: #ffc857;
+  --danger: #ff6b6b;
+  --info: #5bc8f5;
+  --link: #6ea8fe;
+  --accent: #6ea8fe;
+  --accent-soft: rgba(110, 168, 254, 0.14);
+  --surface: #2c2c2c;
+  --surface-alt: #363636;
+  --surface-muted: #303030;
+  --log-bg: #1b1b1b;
+  --log-text: #d9d9d9;
+  --chart-text: #e6e6e6;
+  --chart-axis: #adadad;
+  --chart-grid: #404040;
+  --success-soft: rgba(60, 207, 145, 0.18);
+  --kind-training: #6ea8fe;
+  --kind-training-bg: rgba(110, 168, 254, 0.14);
+  --kind-training-solid: #2f6fde;
+  --kind-holdout: #ffb454;
+  --kind-holdout-bg: rgba(255, 180, 84, 0.14);
+  --kind-holdout-solid: #b45309;
+  --kind-output: #3ccf91;
+  --kind-output-bg: rgba(60, 207, 145, 0.14);
+  --kind-output-solid: #198754;
+
+  /* Bootstrap 5.2 variables (it has no native dark mode before 5.3) */
+  --bs-body-bg: var(--bg-primary);
+  --bs-body-color: var(--text-primary);
+  --bs-border-color: var(--border-color);
+  --bs-secondary-bg: var(--bg-secondary);
+  --bs-link-color: var(--link);
+  --bs-link-hover-color: #9ec5fe;
+  --bs-heading-color: var(--text-primary);
+  --bs-secondary-color: var(--text-secondary);
+  --bs-tertiary-bg: var(--bg-tertiary);
+
+  /* react-toastify, the container sits outside the ThemeProvider */
+  --toastify-color-light: var(--bg-tertiary);
+  --toastify-text-color-light: var(--text-primary);
 }
 
 body {
@@ -278,11 +339,12 @@ label {
 }
 
 [data-theme="dark"] ::-webkit-scrollbar-thumb {
-  background-color: var(--bg-tertiary);
+  background-color: #555555;
+  border-radius: 6px;
 }
 
 [data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
-  background-color: var(--border-color);
+  background-color: #666666;
 }
 
 /* Layout manager styles */
@@ -465,4 +527,415 @@ label {
   opacity: 1 !important;
   color: var(--primary-color) !important;
   transform: scale(1.1);
+}
+
+/* ==========================================================================
+   Dark mode for the Bootstrap components that version 5.2 leaves light
+   ========================================================================== */
+
+/* Background and text utilities written in the components */
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .bg-light {
+  background-color: var(--surface) !important;
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .bg-body,
+[data-theme="dark"] .bg-body-tertiary {
+  background-color: var(--bg-primary) !important;
+}
+
+[data-theme="dark"] .text-dark,
+[data-theme="dark"] .text-black,
+[data-theme="dark"] .text-body {
+  color: var(--text-primary) !important;
+}
+
+[data-theme="dark"] .text-muted {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+[data-theme="dark"] .text-primary {
+  color: var(--link) !important;
+}
+
+[data-theme="dark"] .text-danger {
+  color: var(--danger) !important;
+}
+
+[data-theme="dark"] .text-success {
+  color: var(--success) !important;
+}
+
+[data-theme="dark"] .text-warning {
+  color: var(--warning) !important;
+}
+
+[data-theme="dark"] .text-info {
+  color: var(--info) !important;
+}
+
+[data-theme="dark"] a:not(.btn):not(.nav-link):not(.dropdown-item):not(.p-menuitem-link) {
+  color: var(--link);
+}
+
+[data-theme="dark"] hr {
+  border-color: var(--border-color);
+  opacity: 1;
+}
+
+[data-theme="dark"] code {
+  color: #f48fb1;
+}
+
+[data-theme="dark"] .border,
+[data-theme="dark"] .border-top,
+[data-theme="dark"] .border-bottom,
+[data-theme="dark"] .border-start,
+[data-theme="dark"] .border-end {
+  border-color: var(--border-color) !important;
+}
+
+[data-theme="dark"] .shadow,
+[data-theme="dark"] .shadow-sm {
+  box-shadow: 0 1px 3px var(--shadow) !important;
+}
+
+/* Cards: a border marks the surface, the colour step alone is too faint */
+[data-theme="dark"] .card {
+  --bs-card-bg: var(--card-bg);
+  --bs-card-cap-bg: var(--bg-tertiary);
+  --bs-card-border-color: var(--card-border);
+  --bs-card-color: var(--text-primary);
+}
+
+[data-theme="dark"] .card-header,
+[data-theme="dark"] .card-footer {
+  background-color: var(--bg-tertiary);
+}
+
+/* Tables */
+[data-theme="dark"] .table {
+  --bs-table-color: var(--text-primary);
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--border-color);
+  --bs-table-striped-color: var(--text-primary);
+  --bs-table-striped-bg: rgba(255, 255, 255, 0.03);
+  --bs-table-active-color: var(--text-primary);
+  --bs-table-active-bg: rgba(255, 255, 255, 0.06);
+  --bs-table-hover-color: var(--text-primary);
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .table-light,
+[data-theme="dark"] .table-light > th,
+[data-theme="dark"] .table-light > td,
+[data-theme="dark"] thead.table-light th {
+  --bs-table-bg: var(--bg-tertiary);
+  --bs-table-color: var(--text-primary);
+  background-color: var(--bg-tertiary) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* Alerts: tinted backgrounds instead of the pastel light ones */
+[data-theme="dark"] .alert {
+  --bs-alert-bg: var(--bg-tertiary);
+  --bs-alert-color: var(--text-primary);
+  --bs-alert-border-color: var(--border-color);
+  --bs-alert-link-color: var(--link);
+}
+
+[data-theme="dark"] .alert-primary {
+  --bs-alert-bg: rgba(110, 168, 254, 0.12);
+  --bs-alert-color: #a8c7ff;
+  --bs-alert-border-color: rgba(110, 168, 254, 0.35);
+}
+
+[data-theme="dark"] .alert-success {
+  --bs-alert-bg: rgba(60, 207, 145, 0.12);
+  --bs-alert-color: #7fe0b4;
+  --bs-alert-border-color: rgba(60, 207, 145, 0.35);
+}
+
+[data-theme="dark"] .alert-warning {
+  --bs-alert-bg: rgba(255, 200, 87, 0.12);
+  --bs-alert-color: #ffd98a;
+  --bs-alert-border-color: rgba(255, 200, 87, 0.35);
+}
+
+[data-theme="dark"] .alert-danger {
+  --bs-alert-bg: rgba(255, 107, 107, 0.12);
+  --bs-alert-color: #ffa3a3;
+  --bs-alert-border-color: rgba(255, 107, 107, 0.35);
+}
+
+[data-theme="dark"] .alert-info {
+  --bs-alert-bg: rgba(91, 200, 245, 0.12);
+  --bs-alert-color: #8fd8ff;
+  --bs-alert-border-color: rgba(91, 200, 245, 0.35);
+}
+
+[data-theme="dark"] .alert-secondary,
+[data-theme="dark"] .alert-light,
+[data-theme="dark"] .alert-dark {
+  --bs-alert-bg: var(--bg-tertiary);
+  --bs-alert-color: var(--text-primary);
+  --bs-alert-border-color: var(--border-color);
+}
+
+/* Badges */
+[data-theme="dark"] .badge.bg-light,
+[data-theme="dark"] .badge.bg-white {
+  background-color: var(--bg-tertiary) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .badge.bg-secondary {
+  background-color: #555555 !important;
+}
+
+/* Tabs and pills */
+[data-theme="dark"] .nav-tabs {
+  --bs-nav-tabs-border-color: var(--border-color);
+  --bs-nav-tabs-link-hover-border-color: var(--border-color) var(--border-color) var(--border-color);
+  --bs-nav-tabs-link-active-color: var(--text-primary);
+  --bs-nav-tabs-link-active-bg: var(--bg-secondary);
+  --bs-nav-tabs-link-active-border-color: var(--border-color) var(--border-color) var(--bg-secondary);
+}
+
+[data-theme="dark"] .nav {
+  --bs-nav-link-color: var(--link);
+  --bs-nav-link-hover-color: #9ec5fe;
+  --bs-nav-link-disabled-color: var(--text-muted);
+}
+
+[data-theme="dark"] .nav-pills {
+  --bs-nav-pills-link-active-bg: var(--button-bg);
+  --bs-nav-pills-link-active-color: #ffffff;
+}
+
+/* Form controls */
+[data-theme="dark"] .form-select,
+[data-theme="dark"] .input-group-text {
+  background-color: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--text-primary);
+}
+
+/* The 5.2 arrow is dark grey, unreadable on a dark field.
+   Not on the PrimeReact dropdowns that also carry .form-select: they draw their own chevron,
+   and the PrimeReact theme's background shorthand would make this image repeat */
+[data-theme="dark"] .form-select:not(.p-dropdown):not(.p-multiselect) {
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 16px 12px;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23cccccc' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+}
+
+[data-theme="dark"] .form-control::placeholder,
+[data-theme="dark"] .p-inputtext::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+[data-theme="dark"] .form-control:disabled,
+[data-theme="dark"] .form-select:disabled {
+  background-color: var(--bg-tertiary) !important;
+  color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] .form-check-input {
+  background-color: var(--input-bg);
+  border-color: var(--input-border);
+}
+
+[data-theme="dark"] .form-check-input:checked {
+  background-color: var(--button-bg);
+  border-color: var(--button-bg);
+}
+
+[data-theme="dark"] .form-text {
+  color: var(--text-muted);
+}
+
+/* List groups and accordions */
+[data-theme="dark"] .list-group {
+  --bs-list-group-color: var(--text-primary);
+  --bs-list-group-bg: var(--surface);
+  --bs-list-group-border-color: var(--border-color);
+  --bs-list-group-action-color: var(--text-primary);
+  --bs-list-group-action-hover-color: var(--text-primary);
+  --bs-list-group-action-hover-bg: var(--bg-tertiary);
+  --bs-list-group-action-active-bg: var(--sidebar-active);
+  --bs-list-group-disabled-color: var(--text-muted);
+  --bs-list-group-disabled-bg: var(--surface);
+}
+
+[data-theme="dark"] .accordion {
+  --bs-accordion-color: var(--text-primary);
+  --bs-accordion-bg: var(--surface);
+  --bs-accordion-border-color: var(--border-color);
+  --bs-accordion-btn-color: var(--text-primary);
+  --bs-accordion-btn-bg: var(--surface);
+  --bs-accordion-active-color: var(--text-primary);
+  --bs-accordion-active-bg: var(--bg-tertiary);
+}
+
+[data-theme="dark"] .accordion-button::after {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Buttons that are light by design */
+[data-theme="dark"] .btn-light {
+  --bs-btn-color: var(--text-primary);
+  --bs-btn-bg: var(--bg-tertiary);
+  --bs-btn-border-color: var(--border-color);
+  --bs-btn-hover-color: var(--text-primary);
+  --bs-btn-hover-bg: #404040;
+  --bs-btn-hover-border-color: #555555;
+  --bs-btn-active-color: var(--text-primary);
+  --bs-btn-active-bg: #4a4a4a;
+  --bs-btn-active-border-color: #555555;
+}
+
+[data-theme="dark"] .btn-outline-dark,
+[data-theme="dark"] .btn-outline-secondary {
+  --bs-btn-color: var(--text-secondary);
+  --bs-btn-border-color: #666666;
+  --bs-btn-hover-color: var(--text-primary);
+  --bs-btn-hover-bg: var(--bg-tertiary);
+  --bs-btn-hover-border-color: #808080;
+  --bs-btn-active-color: var(--text-primary);
+  --bs-btn-active-bg: #404040;
+}
+
+[data-theme="dark"] .btn-outline-primary {
+  --bs-btn-color: var(--link);
+  --bs-btn-border-color: var(--link);
+  --bs-btn-hover-bg: var(--button-bg);
+  --bs-btn-hover-border-color: var(--button-bg);
+}
+
+[data-theme="dark"] .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Modals */
+[data-theme="dark"] .modal-content {
+  border: 1px solid var(--border-color);
+  box-shadow: 0 12px 40px var(--shadow);
+}
+
+[data-theme="dark"] .modal-footer {
+  background-color: var(--bg-secondary);
+  border-top-color: var(--border-color);
+}
+
+[data-theme="dark"] .modal-body {
+  background-color: var(--bg-primary);
+}
+
+/* Progress bars, popovers, tooltips */
+[data-theme="dark"] .progress {
+  --bs-progress-bg: var(--bg-tertiary);
+}
+
+[data-theme="dark"] .popover {
+  --bs-popover-bg: var(--bg-tertiary);
+  --bs-popover-border-color: var(--border-color);
+  --bs-popover-header-bg: var(--bg-secondary);
+  --bs-popover-header-color: var(--text-primary);
+  --bs-popover-body-color: var(--text-primary);
+}
+
+/* react-toastify close button */
+[data-theme="dark"] .Toastify__close-button--light {
+  color: var(--text-primary);
+  opacity: 0.7;
+}
+
+/* PrimeReact lara-dark uses navy surfaces (#040d19, #15181c): align them with the neutral palette.
+   html[...] is more specific than the :root of the theme file, which is loaded after this one */
+html[data-theme="dark"] {
+  --surface-a: var(--bg-secondary);
+  --surface-b: var(--bg-primary);
+  --surface-d: var(--border-color);
+  --surface-e: var(--bg-secondary);
+  --surface-f: var(--bg-secondary);
+  --surface-0: var(--bg-primary);
+  --surface-50: #2c2c2c;
+  --surface-100: #363636;
+  --surface-ground: var(--bg-primary);
+  --surface-section: var(--bg-primary);
+  --surface-card: var(--bg-secondary);
+  --surface-overlay: var(--bg-secondary);
+  --surface-border: var(--border-color);
+  --surface-hover: rgba(255, 255, 255, 0.05);
+  --text-color: var(--text-primary);
+  --text-color-secondary: var(--text-secondary);
+}
+
+[data-theme="dark"] .p-checkbox .p-checkbox-box:not(.p-highlight),
+[data-theme="dark"] .p-radiobutton .p-radiobutton-box:not(.p-highlight),
+[data-theme="dark"] .p-cascadeselect,
+[data-theme="dark"] .p-treeselect,
+[data-theme="dark"] .p-editor-container .p-editor-content .ql-editor {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+}
+
+/* PrimeReact tabs (Settings page and others): lara-dark paints the tabs and panels in #15181c,
+   darker than the page; they now sit on the page background */
+[data-theme="dark"] .p-tabview .p-tabview-panels,
+[data-theme="dark"] .p-tabview .p-tabview-nav li .p-tabview-nav-link {
+  background: transparent;
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .p-tabview .p-tabview-nav {
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .p-tabview .p-tabview-nav li .p-tabview-nav-link {
+  border-color: transparent transparent var(--border-color) transparent;
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .p-tabview .p-tabview-nav li.p-highlight .p-tabview-nav-link,
+[data-theme="dark"] .settingsTab .p-tabview-nav li.p-highlight .p-tabview-nav-link {
+  background: var(--bg-secondary) !important;
+  border-color: var(--link) !important;
+  color: var(--link) !important;
+}
+
+[data-theme="dark"] .settingsTab .p-tabview-nav .p-tabview-ink-bar,
+[data-theme="dark"] .p-tabview .p-tabview-nav .p-tabview-ink-bar {
+  background: var(--link) !important;
+}
+
+/* FlexLayout (tabs and the empty area behind them): its dark theme uses black and #121212,
+   darker than the rest of the app; aligned with the neutral palette */
+[data-theme="dark"] .flexlayout__layout {
+  --color-text: var(--text-primary);
+  --color-background: var(--bg-primary);
+  --color-base: var(--bg-primary);
+  --color-1: #242424;
+  --color-2: #2a2a2a;
+  --color-3: #303030;
+  --color-4: #3a3a3a;
+  --color-5: #474747;
+  --color-6: #555555;
+}
+
+/* Home page: the Getting Started block becomes a card */
+[data-theme="dark"] .home-getting-started {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 2px 8px var(--shadow) !important;
 }

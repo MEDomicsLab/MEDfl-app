@@ -281,15 +281,15 @@ python3 client.py --server-address ${serverIP} --server-port ${port}
       gap: "2rem",
       padding: "2rem",
       height: "85vh",
-      backgroundColor: "#ffffff",
-      color: "#333333"
+      backgroundColor: "var(--surface)",
+      color: "var(--text-primary)"
     },
     configPanel: {
       backgroundColor: "transparent",
       padding: "1.5rem",
       // borderRadius: "8px",
       // boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
-      // border: "1px solid #e9ecef",
+      // border: "1px solid var(--border-color)",
       width: "100%"
     },
     formGroup: {
@@ -299,14 +299,14 @@ python3 client.py --server-address ${serverIP} --server-port ${port}
       display: "block",
       marginBottom: "0.5rem",
       fontWeight: "500",
-      color: "#495057"
+      color: "var(--text-secondary)"
     },
     input: {
       width: "100%",
       padding: "0.5rem",
-      backgroundColor: "#ffffff",
+      backgroundColor: "var(--surface)",
       border: "1px solid #ced4da",
-      color: "#212529",
+      color: "var(--text-primary)",
       borderRadius: "4px",
       fontSize: "14px"
     },
@@ -323,10 +323,10 @@ python3 client.py --server-address ${serverIP} --server-port ${port}
       }
     },
     scriptPreview: {
-      backgroundColor: "#ffffff",
+      backgroundColor: "var(--surface)",
       borderRadius: "8px",
       overflow: "hidden",
-      border: "1px solid #e9ecef",
+      border: "1px solid var(--border-color)",
       width: "100%"
     },
     scriptHeader: {
@@ -334,8 +334,8 @@ python3 client.py --server-address ${serverIP} --server-port ${port}
       justifyContent: "space-between",
       alignItems: "center",
       padding: "1rem",
-      backgroundColor: "#f8f9fa",
-      borderBottom: "1px solid #e9ecef"
+      backgroundColor: "var(--surface-alt)",
+      borderBottom: "1px solid var(--border-color)"
     }
   }
 

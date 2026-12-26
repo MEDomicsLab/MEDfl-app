@@ -30,7 +30,7 @@ export default function ClientInfos({ device, onClose }) {
             justifyContent: "space-between",
             alignItems: "center",
             marginBottom: "20px",
-            borderBottom: "1px solid #e9ecef",
+            borderBottom: "1px solid var(--border-color)",
             paddingBottom: "16px"
           }}
         >
@@ -40,7 +40,7 @@ export default function ClientInfos({ device, onClose }) {
                 margin: 0,
                 fontSize: "1.25rem",
                 fontWeight: 600,
-                color: "#212529"
+                color: "var(--text-primary)"
               }}
             >
               {device.hostname}
@@ -49,7 +49,7 @@ export default function ClientInfos({ device, onClose }) {
               style={{
                 margin: "4px 0 0",
                 fontSize: "0.75rem",
-                color: "#6c757d",
+                color: "var(--text-secondary)",
                 textTransform: "uppercase",
                 letterSpacing: "0.5px"
               }}
@@ -97,7 +97,7 @@ export default function ClientInfos({ device, onClose }) {
               <span
                 style={{
                   fontSize: "0.875rem",
-                  color: "#6c757d",
+                  color: "var(--text-secondary)",
                   fontWeight: 500
                 }}
               >
@@ -106,7 +106,7 @@ export default function ClientInfos({ device, onClose }) {
               <span
                 style={{
                   fontSize: "0.875rem",
-                  color: "#212529",
+                  color: "var(--text-primary)",
                   maxWidth: "60%",
                   textAlign: "right",
                   ...item.style
@@ -121,14 +121,14 @@ export default function ClientInfos({ device, onClose }) {
         {/* Address Section */}
         <div
           style={{
-            borderTop: "1px solid #e9ecef",
+            borderTop: "1px solid var(--border-color)",
             paddingTop: "16px"
           }}
         >
           <div
             style={{
               fontSize: "0.75rem",
-              color: "#6c757d",
+              color: "var(--text-secondary)",
               textTransform: "uppercase",
               marginBottom: "8px",
               fontWeight: 600,
@@ -139,7 +139,7 @@ export default function ClientInfos({ device, onClose }) {
           </div>
           <div
             style={{
-              backgroundColor: "#f8f9fa",
+              backgroundColor: "var(--surface-alt)",
               borderRadius: "6px",
               padding: "12px"
             }}
@@ -150,9 +150,9 @@ export default function ClientInfos({ device, onClose }) {
                 style={{
                   fontFamily: "monospace",
                   fontSize: "0.75rem",
-                  color: "#495057",
+                  color: "var(--text-secondary)",
                   padding: "4px 0",
-                  borderBottom: index !== device.addresses.length - 1 ? "1px solid #e9ecef" : "none"
+                  borderBottom: index !== device.addresses.length - 1 ? "1px solid var(--border-color)" : "none"
                 }}
               >
                 {address}

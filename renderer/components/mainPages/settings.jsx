@@ -248,13 +248,13 @@ const SettingsPage = ({ pageId = "settings", checkJupyterIsRunning, startJupyter
     <>
       <ModulePage pageId="Settings">
         <TabView panelContainerStyle={{ padding: "0rem" }} className="settingsTab" activeIndex={activeIndex} onTabChange={(e) => setActiveIndex(e.index)}>
-          <TabPanel index={1} headerStyle={{ padding: "0rem", color: "black" }} style={{ padding: "0rem" }} header="User" leftIcon="pi pi-fw pi-cog">
+          <TabPanel index={1} headerStyle={{ padding: "0rem" }} style={{ padding: "0rem" }} header="User" leftIcon="pi pi-fw pi-cog">
             <div className="settings-user" style={{ marginTop: "1rem" }}>
               <Col>
                 <Col xs={12} md={10} style={{ display: "flex", flexDirection: "row", justifyContent: "flex-start", alignItems: "center", flexWrap: "wrap" }}>
                   <h5 style={{ marginBottom: "0rem" }}>Server status : </h5>
-                  <h5 style={{ marginBottom: "0rem", marginLeft: "1rem", color: serverIsRunning ? "green" : "#d55757" }}>{serverIsRunning ? "Running" : "Stopped"}</h5>
-                  {serverIsRunning ? <Check2Circle size="30" style={{ marginInline: "1rem", color: "green" }} /> : <XCircleFill size="25" style={{ marginInline: "1rem", color: "#d55757" }} />}
+                  <h5 style={{ marginBottom: "0rem", marginLeft: "1rem", color: serverIsRunning ? "var(--success)" : "var(--danger)" }}>{serverIsRunning ? "Running" : "Stopped"}</h5>
+                  {serverIsRunning ? <Check2Circle size="30" style={{ marginInline: "1rem", color: "var(--success)" }} /> : <XCircleFill size="25" style={{ marginInline: "1rem", color: "var(--danger)" }} />}
                   <Button
                     label="Start server"
                     className=" p-button-success"
@@ -284,8 +284,8 @@ const SettingsPage = ({ pageId = "settings", checkJupyterIsRunning, startJupyter
                 </Col>
                 <Col xs={12} md={12} style={{ display: "flex", flexDirection: "row", justifyContent: "flex-start", alignItems: "center", flexWrap: "wrap", marginTop: ".75rem" }}>
                   <h5 style={{ marginBottom: "0rem" }}>Jupyter Notebook server status : </h5>
-                  <h5 style={{ marginBottom: "0rem", marginLeft: "1rem", color: jupyterServerIsRunning ? "green" : "#d55757" }}>{jupyterServerIsRunning ? "Running" : "Stopped"}</h5>
-                  {jupyterServerIsRunning ? <Check2Circle size="30" style={{ marginInline: "1rem", color: "green" }} /> : <XCircleFill size="25" style={{ marginInline: "1rem", color: "#d55757" }} />}
+                  <h5 style={{ marginBottom: "0rem", marginLeft: "1rem", color: jupyterServerIsRunning ? "var(--success)" : "var(--danger)" }}>{jupyterServerIsRunning ? "Running" : "Stopped"}</h5>
+                  {jupyterServerIsRunning ? <Check2Circle size="30" style={{ marginInline: "1rem", color: "var(--success)" }} /> : <XCircleFill size="25" style={{ marginInline: "1rem", color: "var(--danger)" }} />}
                   <Button
                     label="Start server"
                     className=" p-button-success"
@@ -349,8 +349,8 @@ const SettingsPage = ({ pageId = "settings", checkJupyterIsRunning, startJupyter
                 {/* Mongo Status */}
                 <Col xs={12} md={10} style={{ display: "flex", flexDirection: "row", justifyContent: "flex-start", alignItems: "center", flexWrap: "wrap", marginTop: ".75rem" }}>
                   <h5 style={{ marginBottom: "0rem" }}>MongoDB status : </h5>
-                  <h5 style={{ marginBottom: "0rem", marginLeft: "1rem", color: mongoServerIsRunning ? "green" : "#d55757" }}>{mongoServerIsRunning ? "Running" : "Stopped"}</h5>
-                  {mongoServerIsRunning ? <Check2Circle size="30" style={{ marginInline: "1rem", color: "green" }} /> : <XCircleFill size="25" style={{ marginInline: "1rem", color: "#d55757" }} />}
+                  <h5 style={{ marginBottom: "0rem", marginLeft: "1rem", color: mongoServerIsRunning ? "var(--success)" : "var(--danger)" }}>{mongoServerIsRunning ? "Running" : "Stopped"}</h5>
+                  {mongoServerIsRunning ? <Check2Circle size="30" style={{ marginInline: "1rem", color: "var(--success)" }} /> : <XCircleFill size="25" style={{ marginInline: "1rem", color: "var(--danger)" }} />}
                   <Button
                     label="Start server"
                     className=" p-button-success"
@@ -380,8 +380,8 @@ const SettingsPage = ({ pageId = "settings", checkJupyterIsRunning, startJupyter
                     <h5>Python bundled : &nbsp;</h5>
                   </Col>
                   <Col xs={12} md="auto" style={{ display: "flex", flexDirection: "row", justifyContent: "flex-start", alignItems: "center", flexWrap: "nowrap", flexGrow: "1" }}>
-                    {pythonEmbedded.pythonEmbedded && <Check2Circle size="25" style={{ marginInline: "1rem", color: "green" }} />}
-                    {!pythonEmbedded.pythonEmbedded && <XCircleFill size="25" style={{ marginInline: "1rem", color: "#d55757" }} />}
+                    {pythonEmbedded.pythonEmbedded && <Check2Circle size="25" style={{ marginInline: "1rem", color: "var(--success)" }} />}
+                    {!pythonEmbedded.pythonEmbedded && <XCircleFill size="25" style={{ marginInline: "1rem", color: "var(--danger)" }} />}
                     <h5>{pythonEmbedded.pythonEmbedded ? `Yes` : "No"} &nbsp;</h5>
 
                     {!pythonEmbedded.pythonEmbedded && (

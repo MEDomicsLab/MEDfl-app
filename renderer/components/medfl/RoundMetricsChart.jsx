@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react"
-import ReactECharts from "echarts-for-react"
+import ReactECharts from "./ThemedECharts"
 import { Alert, Form } from "react-bootstrap"
 
 const toFiniteNumber = (value) => {

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react"
-import ReactECharts from "echarts-for-react"
+import ReactECharts from "../ThemedECharts"
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip as RechartsTooltip, Legend as RechartsLegend, ResponsiveContainer, BarChart, Bar } from "recharts"
 import { Tab, Tabs, Table, Card, Container, Row, Col, Spinner, Button, ListGroup } from "react-bootstrap"
 import { Server, Laptop, Hdd } from "react-bootstrap-icons"

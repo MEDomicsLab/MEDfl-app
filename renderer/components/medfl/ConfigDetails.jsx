@@ -192,8 +192,8 @@ export default function ConfigDetails({ configs, activeIndex = 0, defaultOpen = 
       {open && (
         <div className="d-flex flex-column gap-3 mt-1">
           {hasSeveral && (
-            <div style={{ border: "1px solid #dee2e6", borderRadius: 6, overflowX: "auto" }}>
-              <div className="fw-semibold px-2 py-1" style={{ background: "#f8f9fa", borderBottom: "1px solid #dee2e6" }}>
+            <div style={{ border: "1px solid var(--border-color)", borderRadius: 6, overflowX: "auto" }}>
+              <div className="fw-semibold px-2 py-1" style={{ background: "var(--surface-alt)", borderBottom: "1px solid var(--border-color)" }}>
                 Key differences between the configurations
               </div>
               {differences.length ? (
@@ -237,8 +237,8 @@ export default function ConfigDetails({ configs, activeIndex = 0, defaultOpen = 
             </div>
           )}
 
-          <div style={{ border: "1px solid #dee2e6", borderRadius: 6 }}>
-            <div className="d-flex justify-content-between align-items-center px-2 py-1" style={{ background: "#f8f9fa", borderBottom: "1px solid #dee2e6" }}>
+          <div style={{ border: "1px solid var(--border-color)", borderRadius: 6 }}>
+            <div className="d-flex justify-content-between align-items-center px-2 py-1" style={{ background: "var(--surface-alt)", borderBottom: "1px solid var(--border-color)" }}>
               <span className="fw-semibold">Config {index + 1}: all parameters</span>
               {hasSeveral && differences.length > 0 && (
                 <label className="small d-flex align-items-center gap-2 mb-0">
@@ -250,7 +250,7 @@ export default function ConfigDetails({ configs, activeIndex = 0, defaultOpen = 
             <div className="px-2 py-1">
               {Object.entries(sections).map(([section, rows]) => (
                 <div key={section} className="mb-2">
-                  <div className="fw-semibold small mt-1" style={{ color: "#495057" }}>
+                  <div className="fw-semibold small mt-1" style={{ color: "var(--text-secondary)" }}>
                     {sectionLabel(section)}
                   </div>
                   <table className="table table-sm mb-0 small">

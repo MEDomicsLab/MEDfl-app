@@ -1,5 +1,5 @@
 import React, { useMemo } from "react"
-import ReactECharts from "echarts-for-react"
+import ReactECharts from "../ThemedECharts"
 import { Alert, Card, Tab, Tabs } from "react-bootstrap"
 
 const formatFeatureName = (feature) => {

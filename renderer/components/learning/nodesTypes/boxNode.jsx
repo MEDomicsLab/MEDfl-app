@@ -2,6 +2,12 @@ import { memo, useState } from "react"
 import { NodeResizer } from "reactflow"
 import "@reactflow/node-resizer/dist/style.css"
 
+// Same colour at a lower opacity, for the light tint of the box in dark mode (styles/flow/reactFlow.css)
+const withAlpha = (color, alpha) => {
+  const m = typeof color === "string" && color.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/)
+  return m ? `rgba(${m[1]}, ${m[2]}, ${m[3]}, ${alpha})` : "transparent"
+}
+
 const BoxNode = ({ data, selected }) => {
   const [height, setHeight] = useState(data.size?.height || "100%")
   return (
@@ -19,7 +25,9 @@ const BoxNode = ({ data, selected }) => {
       <div
         tabIndex={0}
         id={data?.id}
+        className={selected ? "box-node selected" : "box-node"}
         style={{
+          "--box-tint": withAlpha(data.internal.borderColor || "rgba(173, 230, 150, 0.8)", 0.05),
           width: data.size?.width || "100%",
           height: height,
           display: "flex",
@@ -32,6 +40,7 @@ const BoxNode = ({ data, selected }) => {
       >
         {/* Left sidebar - Container label */}
         <div
+          className="box-node-band"
           style={{
             width: "60px",
             backgroundColor: data.internal.borderColor || "rgba(173, 230, 150, 0.8)",
@@ -46,7 +55,7 @@ const BoxNode = ({ data, selected }) => {
             transform: "rotate(180deg)",
           }}
         >
-          {data.internal.name}
+          <span className="box-node-label">{data.internal.name}</span>
         </div>
 
         {/* Main content area */}

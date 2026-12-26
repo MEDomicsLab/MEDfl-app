@@ -240,9 +240,11 @@
 }
 
 [data-theme="dark"] .node .p-card {
-  background: #2b2b2b;
-  color: #d4d4d4;
-  outline: 0.1rem solid #ffffff15;
+  /* same colour as the cards of the app (--bg-secondary); change --flow-node-bg to try other shades */
+  background: var(--flow-node-bg, #2c2c2c);
+  color: var(--text-primary);
+  outline: 0.1rem solid #4a4a4a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
 .react-flow__node:hover .node .p-card {
@@ -779,4 +781,90 @@ path {
 .modal-settings-chooser .modal-body {
   max-height: 70vh;
   overflow-y: auto;
+}
+
+/* ==========================================================================
+   Dark mode canvas (React Flow 11 writes most of these colours as SVG attributes,
+   which CSS overrides)
+   ========================================================================== */
+
+/* A canvas darker than the nodes, so the nodes stand out as cards */
+[data-theme="dark"] {
+  --xy-background-color-default: #1f1f1f;
+  --flow-node-bg: #2c2c2c;
+}
+
+[data-theme="dark"] .react-flow__background circle {
+  fill: #3d3d3d;
+}
+
+[data-theme="dark"] .react-flow__background path {
+  stroke: #333333;
+}
+
+/* Edges a bit thicker and lighter */
+[data-theme="dark"] .react-flow__edge-path,
+[data-theme="dark"] .react-flow__connection-path {
+  stroke: #8a8a8a;
+  stroke-width: 1.5;
+}
+
+[data-theme="dark"] .react-flow__edge.selected .react-flow__edge-path,
+[data-theme="dark"] .react-flow__edge:focus .react-flow__edge-path {
+  stroke: #e6e6e6;
+}
+
+/* Minimap: dark instead of white blocks */
+[data-theme="dark"] .react-flow__minimap {
+  background-color: #242424;
+  border: 1px solid #474747;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .react-flow__minimap-node {
+  fill: #555555;
+  stroke: none;
+}
+
+[data-theme="dark"] .react-flow__minimap-mask {
+  fill: rgba(0, 0, 0, 0.45);
+}
+
+/* Discreet attribution */
+[data-theme="dark"] .react-flow__attribution {
+  background: transparent;
+}
+
+[data-theme="dark"] .react-flow__attribution a {
+  color: #6b6b6b !important;
+}
+
+/* Zones (boxNode): the band keeps its hue but is dimmed, the title turns white,
+   the inside gets a faint tint of the zone colour */
+[data-theme="dark"] .box-node {
+  background-color: var(--box-tint) !important;
+  box-shadow: none !important;
+}
+
+/* the selected zone keeps its 4px border */
+[data-theme="dark"] .box-node:not(.selected) {
+  border-width: 1.5px !important;
+}
+
+[data-theme="dark"] .box-node-band {
+  position: relative;
+  border-right-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-theme="dark"] .box-node-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.55);
+}
+
+[data-theme="dark"] .box-node-label {
+  position: relative;
+  color: #f2f2f2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
 }

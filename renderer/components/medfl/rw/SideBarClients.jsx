@@ -1,7 +1,7 @@
 "use client"
 import React, { useEffect, useState, useContext, useMemo } from "react"
 import { toast } from "react-toastify"
-import { IoReload, IoLogOut, IoLogIn } from "react-icons/io5"
+import { IoLogIn } from "react-icons/io5"
 import { WorkspaceContext } from "../../workspace/workspaceContext"
 import { requestBackend } from "../../../utilities/requests"
 
@@ -109,7 +109,7 @@ export default function SideBarClients({
     return (
       <div
         style={{
-          border: "1px solid #e9ecef",
+          border: "1px solid var(--border-color)",
           borderRadius: 10,
           boxShadow: "2px 2px 3px -1px rgb(0 0 0 / 20%), 0 1px 1px 0 rgb(0 0 0 / 14%), 0px 0px 3px 2px rgb(0 0 0 / 12%)",
           background: "#0000000d",
@@ -186,7 +186,7 @@ export default function SideBarClients({
   return (
     <div
       style={{
-        border: "1px solid #e9ecef",
+        border: "1px solid var(--border-color)",
         borderRadius: 10,
         boxShadow: "2px 2px 3px -1px rgb(0 0 0 / 20%), 0 1px 1px 0 rgb(0 0 0 / 14%), 0px 0px 3px 2px rgb(0 0 0 / 12%)",
         background: "#0000000d"
@@ -206,45 +206,6 @@ export default function SideBarClients({
           <strong style={{ fontSize: 16 }}>Tailnet</strong>
           <span style={{ fontSize: 12, color: "#6b7280" }}>{loading ? "Loading…" : `${sorted.length} device${sorted.length === 1 ? "" : "s"}`}</span>
         </div>
-        <button
-          className="btn"
-          onClick={() => {
-            setLoading(true)
-            fetchDevices()
-          }}
-          title="Reload"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 6,
-            padding: "6px",
-            border: "1px solid #e5e7eb",
-            borderRadius: 8,
-            cursor: "pointer",
-            boxShadow: "inset 0 0 10px rgba(0,0,0,0.1)"
-          }}
-        >
-          <IoReload size={16} />
-        </button>
-        <button
-          className="btn"
-          onClick={() => {
-            setIsDeconnected(true)
-          }}
-          title="Disconnect"
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 6,
-            padding: "6px",
-            border: "1px solid #e5e7eb",
-            borderRadius: 8,
-            cursor: "pointer",
-            boxShadow: "inset 0 0 10px rgba(0,0,0,0.1)"
-          }}
-        >
-          <IoLogOut />
-        </button>
       </div>
 
       {/* Legend */}
@@ -324,7 +285,7 @@ export default function SideBarClients({
                 </div>
 
                 {/* <div style={{ textAlign: "right", minWidth: 160 }}>
-                  <div style={{ fontSize: 12, color: "#374151", textTransform: "capitalize" }}>{status.label}</div>
+                  <div style={{ fontSize: 12, color: "var(--text-secondary)", textTransform: "capitalize" }}>{status.label}</div>
                   <div style={{ fontSize: 11, color: "#6b7280" }}>
                     {d.updateAvailable ? "Update available" : ""}
                     {d.expires ? ` ${d.updateAvailable ? "· " : ""}Expires: ${new Date(d.expires).toLocaleDateString()}` : ""}

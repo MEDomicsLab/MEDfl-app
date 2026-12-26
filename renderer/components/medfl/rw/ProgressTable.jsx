@@ -3,17 +3,17 @@ import React from "react"
 export default function ProgressTable({ title, currentRound, roundResults, serverRunning }) {
   const styles = {
     roundProgressContainer: {
-      // backgroundColor: "#f8f9fa",
+      // backgroundColor: "var(--surface-alt)",
       borderRadius: "8px",
-      border: "1px solid #e9ecef",
+      border: "1px solid var(--border-color)",
       overflow: "hidden",
       height: "440px",
       overflowY: "auto"
     },
     sectionHeader: {
       padding: "1rem",
-      backgroundColor: "#f8f9fa",
-      borderBottom: "1px solid #e9ecef",
+      backgroundColor: "var(--surface-alt)",
+      borderBottom: "1px solid var(--border-color)",
       fontWeight: "500",
       display: "flex",
       justifyContent: "space-between",
@@ -23,8 +23,8 @@ export default function ProgressTable({ title, currentRound, roundResults, serve
       display: "flex",
       alignItems: "center",
       padding: "1rem",
-      backgroundColor: "#f8f9fa",
-      borderBottom: "1px solid #e9ecef"
+      backgroundColor: "var(--surface-alt)",
+      borderBottom: "1px solid var(--border-color)"
     },
     roundBadge: {
       backgroundColor: "#007bff",
@@ -37,7 +37,7 @@ export default function ProgressTable({ title, currentRound, roundResults, serve
     },
     roundContent: {
       padding: "1rem",
-      backgroundColor: "#fff"
+      backgroundColor: "var(--surface)"
     },
     resultsTable: {
       width: "100%",
@@ -47,13 +47,13 @@ export default function ProgressTable({ title, currentRound, roundResults, serve
       overflowY: "auto"
     },
     tableHeader: {
-      backgroundColor: "#f0f0f0",
+      backgroundColor: "var(--bg-tertiary)",
       textAlign: "left",
       padding: "0.5rem"
     },
     tableCell: {
       padding: "0.5rem",
-      borderBottom: "1px solid #f0f0f0"
+      borderBottom: "1px solid var(--border-color)"
     }
   }
 
@@ -101,7 +101,7 @@ export default function ProgressTable({ title, currentRound, roundResults, serve
             style={{
               textAlign: "center",
               padding: "2rem",
-              color: "#6c757d"
+              color: "var(--text-secondary)"
             }}
           >
             {serverRunning ? "Waiting for first round..." : "Start server to begin training"}

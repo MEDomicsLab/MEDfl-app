@@ -1,5 +1,5 @@
 import React, { useMemo } from "react"
-import ReactECharts from "echarts-for-react"
+import ReactECharts from "./ThemedECharts"
 import {
   Alert,
   Badge,
@@ -11,7 +11,7 @@ import {
   Tabs
 } from "react-bootstrap"
 
-export default function FederatedShapResults({ results  , scrollable = true}) {
+export default function FederatedShapResults({ results, scrollable = true, pendingMessage = "No federated SHAP results are available." }) {
   const formatNumber = (value, digits = 6) => {
     const number = Number(value)
 
@@ -344,7 +344,7 @@ export default function FederatedShapResults({ results  , scrollable = true}) {
   if (!results) {
     return (
       <Alert variant="secondary">
-        No federated SHAP results are available.
+        {pendingMessage}
       </Alert>
     )
   }
@@ -354,6 +354,7 @@ export default function FederatedShapResults({ results  , scrollable = true}) {
       <Alert variant="warning">
         SHAP analysis status:{" "}
         <strong>{results.status || "unknown"}</strong>
+        {results.error && <div className="mt-2">{results.error}</div>}
       </Alert>
     )
   }

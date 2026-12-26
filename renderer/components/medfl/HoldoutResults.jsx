@@ -1,5 +1,5 @@
 import React, { useMemo } from "react"
-import ReactECharts from "echarts-for-react"
+import ReactECharts from "./ThemedECharts"
 import { Badge, Card, Table } from "react-bootstrap"
 import * as Icon from "react-bootstrap-icons"
 import { Message } from "primereact/message"

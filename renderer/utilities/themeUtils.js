@@ -74,7 +74,7 @@ export const loadFlexLayoutTheme = (isDark) => {
   const link = document.createElement("link")
   link.id = "flexlayout-theme"
   link.rel = "stylesheet"
-  link.href = isDark ? "https://cdn.jsdelivr.net/npm/flexlayout-react@0.7.15/style/dark.css" : "https://cdn.jsdelivr.net/npm/flexlayout-react@0.7.15/style/light.css"
+  link.href = isDark ? "/flexlayout-themes/dark.css" : "/flexlayout-themes/light.css"
 
   document.head.appendChild(link)
 }

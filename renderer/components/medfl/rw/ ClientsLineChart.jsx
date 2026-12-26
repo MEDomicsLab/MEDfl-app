@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react"
-import ReactECharts from "echarts-for-react"
+import ReactECharts from "../ThemedECharts"
 
 const ClientEvalLineChart = ({ clientEvalMetrics, title = "Client Evaluation Metrics Over Rounds" }) => {
   const [selectedMetric, setSelectedMetric] = useState("accuracy")
@@ -62,9 +62,7 @@ const ClientEvalLineChart = ({ clientEvalMetrics, title = "Client Evaluation Met
       legend: {
         data: series.map((s) => s.name),
         top: 40,
-        type: "scroll",
-        pageIconColor: "#666",
-        pageTextStyle: { color: "#333" }
+        type: "scroll"
       },
       grid: {
         left: "3%",
@@ -82,7 +80,7 @@ const ClientEvalLineChart = ({ clientEvalMetrics, title = "Client Evaluation Met
         data: rounds,
         axisLine: {
           lineStyle: {
-            color: "#666"
+            color: "#8a919b"
           }
         }
       },
@@ -94,7 +92,7 @@ const ClientEvalLineChart = ({ clientEvalMetrics, title = "Client Evaluation Met
         },
         axisLine: {
           lineStyle: {
-            color: "#666"
+            color: "#8a919b"
           }
         },
         splitLine: {

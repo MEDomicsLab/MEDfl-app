@@ -1,5 +1,5 @@
 import React, { useMemo } from "react"
-import ReactECharts from "echarts-for-react"
+import ReactECharts from "./ThemedECharts"
 
 // Note: unused duplicate; the chart used by the app is TreeGrowthChart in RoundMetricsChart.jsx
 

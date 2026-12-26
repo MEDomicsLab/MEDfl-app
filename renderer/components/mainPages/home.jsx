@@ -199,6 +199,7 @@ const HomePage = () => {
 
         {/* Getting Started Section (Full Width) */}
         <div
+          className="home-getting-started"
           style={{
             marginTop: "2rem",
             padding: "2rem",

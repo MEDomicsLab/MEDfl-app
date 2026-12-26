@@ -42,7 +42,7 @@ const ServerClientFlow = ({ connectedClients, isAggregating, runningClients, fin
   const createServerNode = (editor) => {
     const iconHtml = isAggregating && !finished ? `<div class="drawflow-spinner"></div>` : `<span style="margin-right: 8px;">🖥️</span>`
 
-    const serverBgColor = isAggregating && !finished ? "#d1e7dd" : "#f8f9fa"
+    const serverBgColor = isAggregating && !finished ? "var(--success-soft)" : "var(--surface-alt)"
 
     // Calculate server Y as middle of clients
     const totalClients = connectedClients.length
@@ -65,7 +65,7 @@ const ServerClientFlow = ({ connectedClients, isAggregating, runningClients, fin
         background-color: ${serverBgColor};
         box-shadow: 0 2px 6px rgba(0,0,0,0.1);
         font-family: Arial, sans-serif;
-        color: #212529;
+        color: var(--text-primary);
         min-width: 150px;
       ">
         ${iconHtml}
@@ -87,7 +87,7 @@ const ServerClientFlow = ({ connectedClients, isAggregating, runningClients, fin
 
       const iconHtml = !finished && !isAggregating ? `<div class="drawflow-spinner"></div>` : `<span style="margin-right: 8px;">💻</span>`
 
-      const clientBgColor = !finished && !isAggregating ? "#d1e7dd" : "#f8f9fa"
+      const clientBgColor = !finished && !isAggregating ? "var(--success-soft)" : "var(--surface-alt)"
 
       const clientNodeId = editor.addNode(
         `Client_${clientId}`,
@@ -106,7 +106,7 @@ const ServerClientFlow = ({ connectedClients, isAggregating, runningClients, fin
           background-color: ${clientBgColor};
           box-shadow: 0 2px 6px rgba(0,0,0,0.1);
           font-family: Arial, sans-serif;
-          color: #212529;
+          color: var(--text-primary);
           min-width: 120px;
         ">
           ${iconHtml}
@@ -137,15 +137,15 @@ const ServerClientFlow = ({ connectedClients, isAggregating, runningClients, fin
   }, [connectedClients, isAggregating, runningClients, currentRound])
 
   return (
-    <div style={{ border: "1px solid #ddd", borderRadius: "8px", background: "#fafafa", marginTop: "20px" }}>
+    <div style={{ border: "1px solid var(--border-color)", borderRadius: "8px", background: "var(--surface-alt)", marginTop: "20px" }}>
       <div
         style={{
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
           padding: "10px 15px",
-          borderBottom: "1px solid #ccc",
-          backgroundColor: "#fff",
+          borderBottom: "1px solid var(--border-color)",
+          backgroundColor: "var(--surface)",
           borderTopLeftRadius: "8px",
           borderTopRightRadius: "8px",
           fontFamily: "Arial, sans-serif"
@@ -154,7 +154,7 @@ const ServerClientFlow = ({ connectedClients, isAggregating, runningClients, fin
         {/* Left: Current round and log */}
         <div>
           <div style={{ fontWeight: "bold", fontSize: "16px" }}>Round: {currentRound}</div>
-          <div style={{ fontSize: "14px", color: "#6c757d" }}>{isAggregating ? "🔄 Server is aggregating updates" : "🚀 Server sent model → Clients training → Clients sending updates"}</div>
+          <div style={{ fontSize: "14px", color: "var(--text-secondary)" }}>{isAggregating ? "🔄 Server is aggregating updates" : "🚀 Server sent model → Clients training → Clients sending updates"}</div>
         </div>
 
         {/* Right: Legend */}

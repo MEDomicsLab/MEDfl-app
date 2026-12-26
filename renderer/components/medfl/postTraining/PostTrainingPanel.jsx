@@ -12,9 +12,10 @@ const noWarning = () => {}
 
 // Kind of data a step reads (or writes): one color each, so training data and holdout data are never confused
 const DATA_KINDS = {
-  training: { tag: "Data", color: "#0d6efd", background: "#e7f1ff" },
-  holdout: { tag: "Data", color: "#b45309", background: "#fff4e5" },
-  output: { tag: "Output", color: "#198754", background: "#e8f5ee" }
+  // the colours follow the theme (styles/theme.css); solid is the step number background, under white text
+  training: { tag: "Data", color: "var(--kind-training)", background: "var(--kind-training-bg)", solid: "var(--kind-training-solid)" },
+  holdout: { tag: "Data", color: "var(--kind-holdout)", background: "var(--kind-holdout-bg)", solid: "var(--kind-holdout-solid)" },
+  output: { tag: "Output", color: "var(--kind-output)", background: "var(--kind-output-bg)", solid: "var(--kind-output-solid)" }
 }
 
 /**
@@ -56,12 +57,12 @@ const InfoButton = ({ label, open, onClick, color }) => (
     }}
     onKeyDown={(e) => e.stopPropagation()}
   >
-    <i className="pi pi-info-circle" style={{ fontSize: "0.85rem", color: open ? color : "#6c757d" }} />
+    <i className="pi pi-info-circle" style={{ fontSize: "0.85rem", color: open ? color : "var(--text-secondary)" }} />
   </button>
 )
 
 const InfoBox = ({ children }) => (
-  <div className="small rounded my-1" style={{ background: "#f8f9fa", border: "1px solid #e9ecef", padding: "6px 8px", color: "#495057" }}>
+  <div className="small rounded my-1" style={{ background: "var(--surface-alt)", border: "1px solid var(--border-color)", padding: "6px 8px", color: "var(--text-secondary)" }}>
     {children}
   </div>
 )
@@ -77,16 +78,16 @@ const StepSection = ({ id, step, title, info, data, enabled, onToggle, isLast, f
       <div className="d-flex flex-column align-items-center" style={{ width: 26, flexShrink: 0 }}>
         <div
           className="d-flex align-items-center justify-content-center fw-bold small rounded-circle"
-          style={{ width: 26, height: 26, flexShrink: 0, background: enabled ? color : "#e9ecef", color: enabled ? "#fff" : "#6c757d" }}
+          style={{ width: 26, height: 26, flexShrink: 0, background: enabled ? DATA_KINDS[data.kind].solid : "var(--bg-tertiary)", color: enabled ? "#fff" : "var(--text-secondary)" }}
         >
           {step}
         </div>
-        {!isLast && <div style={{ flex: 1, width: 2, minHeight: 12, background: "#dee2e6" }} />}
+        {!isLast && <div style={{ flex: 1, width: 2, minHeight: 12, background: "var(--border-color)" }} />}
       </div>
       <div style={{ flex: 1, minWidth: 0, paddingBottom: isLast ? 0 : 14 }}>
         <div className="d-flex justify-content-between align-items-center" style={{ minHeight: 26 }}>
           <div className="d-flex align-items-center">
-            <label className="fw-semibold mb-0" htmlFor={id} style={{ color: enabled ? undefined : "#6c757d" }}>
+            <label className="fw-semibold mb-0" htmlFor={id} style={{ color: enabled ? undefined : "var(--text-secondary)" }}>
               {title}
             </label>
             <InfoButton label={title} open={showInfo} onClick={() => setShowInfo(!showInfo)} color={color} />
@@ -228,7 +229,7 @@ const HOLDOUT_MODE_CHOICES = [
  * Without onSelect (real world, a single possible mode) it is shown as a fixed label, without the radio button.
  */
 // colors of the chosen holdout mode
-const SELECTED_MODE = { color: "#198754", background: "#e8f5ee" }
+const SELECTED_MODE = { color: "var(--kind-output)", background: "var(--kind-output-bg)" }
 
 const HoldoutModeCard = ({ choice, selected, onSelect }) => {
   const [showInfo, setShowInfo] = useState(false)
@@ -243,8 +244,8 @@ const HoldoutModeCard = ({ choice, selected, onSelect }) => {
         gap: 8,
         padding: "6px 8px",
         cursor: onSelect ? "pointer" : "default",
-        border: `${selected ? 2 : 1}px solid ${selected ? color : "#dee2e6"}`,
-        background: selected ? SELECTED_MODE.background : "#fff"
+        border: `${selected ? 2 : 1}px solid ${selected ? color : "var(--border-color)"}`,
+        background: selected ? SELECTED_MODE.background : "var(--surface)"
       }}
     >
       {onSelect && (
@@ -258,7 +259,7 @@ const HoldoutModeCard = ({ choice, selected, onSelect }) => {
           style={selected ? { backgroundColor: color, borderColor: color } : undefined}
         />
       )}
-      <i className={choice.icon} style={{ color: selected ? color : "#6c757d", marginTop: 4 }} />
+      <i className={choice.icon} style={{ color: selected ? color : "var(--text-secondary)", marginTop: 4 }} />
       <div style={{ minWidth: 0 }}>
         <div className="small fw-semibold d-flex align-items-center" style={{ color: selected ? color : undefined, marginTop: 1 }}>
           {choice.title}

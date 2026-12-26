@@ -307,7 +307,7 @@ server.start()
       margin: "0 auto",
       padding: "2rem",
       fontFamily: "'Segoe UI', Roboto, sans-serif",
-      color: "#333"
+      color: "var(--text-primary)"
     },
     header: {
       marginBottom: "2rem",
@@ -331,11 +331,11 @@ server.start()
       marginBottom: "2rem"
     },
     configPanel: {
-      backgroundColor: "#f8f9fa",
+      backgroundColor: "var(--surface-alt)",
       padding: "1.5rem",
       borderRadius: "8px",
       boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
-      border: "1px solid #e9ecef"
+      border: "1px solid var(--border-color)"
     },
     formGroup: {
       marginBottom: "1.5rem"
@@ -344,24 +344,24 @@ server.start()
       display: "block",
       marginBottom: "0.5rem",
       fontWeight: "500",
-      color: "#495057",
+      color: "var(--text-secondary)",
       fontSize: "0.9rem"
     },
     input: {
       width: "100%",
       padding: "0.75rem",
-      backgroundColor: "#fff",
+      backgroundColor: "var(--surface)",
       border: "1px solid #ced4da",
-      color: "#212529",
+      color: "var(--text-primary)",
       borderRadius: "4px",
       fontSize: "0.9rem"
     },
     select: {
       width: "100%",
       padding: "0.75rem",
-      backgroundColor: "#fff",
+      backgroundColor: "var(--surface)",
       border: "1px solid #ced4da",
-      color: "#212529",
+      color: "var(--text-primary)",
       borderRadius: "4px",
       fontSize: "0.9rem"
     },
@@ -395,18 +395,18 @@ server.start()
       flex: "1"
     },
     codePreview: {
-      backgroundColor: "#f8f9fa",
+      backgroundColor: "var(--surface-alt)",
       borderRadius: "8px",
       overflow: "hidden",
-      border: "1px solid #e9ecef"
+      border: "1px solid var(--border-color)"
     },
     codeHeader: {
       display: "flex",
       justifyContent: "space-between",
       alignItems: "center",
       padding: "1rem",
-      backgroundColor: "#f8f9fa",
-      borderBottom: "1px solid #e9ecef"
+      backgroundColor: "var(--surface-alt)",
+      borderBottom: "1px solid var(--border-color)"
     },
     monitoringSection: {
       display: "grid",
@@ -415,15 +415,15 @@ server.start()
       marginBottom: "2rem"
     },
     clientsContainer: {
-      backgroundColor: "#f8f9fa",
+      backgroundColor: "var(--surface-alt)",
       borderRadius: "8px",
-      border: "1px solid #e9ecef",
+      border: "1px solid var(--border-color)",
       overflow: "hidden"
     },
     sectionHeader: {
       padding: "1rem",
-      backgroundColor: "#f8f9fa",
-      borderBottom: "1px solid #e9ecef",
+      backgroundColor: "var(--surface-alt)",
+      borderBottom: "1px solid var(--border-color)",
       fontWeight: "500",
       display: "flex",
       justifyContent: "space-between",
@@ -431,13 +431,13 @@ server.start()
     },
     clientsContent: {
       padding: "1rem",
-      backgroundColor: "#fff"
+      backgroundColor: "var(--surface)"
     },
     clientItem: {
       display: "flex",
       alignItems: "center",
       padding: "0.75rem",
-      borderBottom: "1px solid #f0f0f0"
+      borderBottom: "1px solid var(--border-color)"
     },
     clientIcon: {
       marginRight: "1rem",
@@ -454,17 +454,17 @@ server.start()
       color: "#666"
     },
     roundProgressContainer: {
-      backgroundColor: "#f8f9fa",
+      backgroundColor: "var(--surface-alt)",
       borderRadius: "8px",
-      border: "1px solid #e9ecef",
+      border: "1px solid var(--border-color)",
       overflow: "hidden"
     },
     roundHeader: {
       display: "flex",
       alignItems: "center",
       padding: "1rem",
-      backgroundColor: "#f8f9fa",
-      borderBottom: "1px solid #e9ecef"
+      backgroundColor: "var(--surface-alt)",
+      borderBottom: "1px solid var(--border-color)"
     },
     roundBadge: {
       backgroundColor: "#007bff",
@@ -477,7 +477,7 @@ server.start()
     },
     roundContent: {
       padding: "1rem",
-      backgroundColor: "#fff"
+      backgroundColor: "var(--surface)"
     },
     resultsTable: {
       width: "100%",
@@ -485,24 +485,24 @@ server.start()
       fontSize: "0.85rem"
     },
     tableHeader: {
-      backgroundColor: "#f0f0f0",
+      backgroundColor: "var(--bg-tertiary)",
       textAlign: "left",
       padding: "0.5rem"
     },
     tableCell: {
       padding: "0.5rem",
-      borderBottom: "1px solid #f0f0f0"
+      borderBottom: "1px solid var(--border-color)"
     },
     logsContainer: {
-      backgroundColor: "#f8f9fa",
+      backgroundColor: "var(--surface-alt)",
       borderRadius: "8px",
-      border: "1px solid #e9ecef",
+      border: "1px solid var(--border-color)",
       overflow: "hidden"
     },
     logsHeader: {
       padding: "1rem",
-      backgroundColor: "#f8f9fa",
-      borderBottom: "1px solid #e9ecef",
+      backgroundColor: "var(--surface-alt)",
+      borderBottom: "1px solid var(--border-color)",
       fontWeight: "500"
     },
     logsContent: {
@@ -512,11 +512,11 @@ server.start()
       padding: "1rem",
       fontFamily: "monospace",
       fontSize: "0.85rem",
-      backgroundColor: "#fff"
+      backgroundColor: "var(--surface)"
     },
     logEntry: {
       padding: "0.25rem 0",
-      borderBottom: "1px solid #f0f0f0"
+      borderBottom: "1px solid var(--border-color)"
     }
   }
   return (
@@ -642,7 +642,7 @@ server.start()
                     style={{
                       textAlign: "center",
                       padding: "2rem",
-                      color: "#6c757d"
+                      color: "var(--text-secondary)"
                     }}
                   >
                     No clients connected
@@ -693,7 +693,7 @@ server.start()
                     style={{
                       textAlign: "center",
                       padding: "2rem",
-                      color: "#6c757d"
+                      color: "var(--text-secondary)"
                     }}
                   >
                     {serverRunning ? "Waiting for first round..." : "Start server to begin training"}
@@ -712,7 +712,7 @@ server.start()
                   </div>
                 ))
               ) : (
-                <div style={{ color: "#6c757d", fontStyle: "italic" }}>No logs yet. Start the server to see activity...</div>
+                <div style={{ color: "var(--text-secondary)", fontStyle: "italic" }}>No logs yet. Start the server to see activity...</div>
               )}
             </div>
           </div>

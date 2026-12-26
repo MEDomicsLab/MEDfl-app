@@ -405,7 +405,7 @@ export default function MlStrategyNode({ id, data }) {
                               />
 
                               <div className="my-3">List of missing IDS</div>
-                              <div style={{ maxHeight: "100px", overflowY: "auto", border: "1px solid #ddd", padding: "8px", borderRadius: "4px" }}>
+                              <div style={{ maxHeight: "100px", overflowY: "auto", border: "1px solid var(--border-color)", padding: "8px", borderRadius: "4px" }}>
                                 {data.internal.settings.perClientConfig?.[selectedClient]?.idsCheck.missing_ids.length > 0
                                   ? data.internal.settings.perClientConfig?.[selectedClient]?.idsCheck.missing_ids.join(", ")
                                   : "None"}

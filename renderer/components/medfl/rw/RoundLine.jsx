@@ -1,5 +1,5 @@
 import React from "react"
-import ReactECharts from "echarts-for-react"
+import ReactECharts from "../ThemedECharts"
 
 const RoundLineChart = ({ roundResults, title }) => {
   const rounds = roundResults.map((r) => r.round)

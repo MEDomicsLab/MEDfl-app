@@ -50,10 +50,10 @@ const ensureIndex = (arr, index, initValue) => {
 const pushUniqueBy = (list, item, pred) => (list.some(pred) ? list : [...list, item])
 
 const styles = {
-  logsContainer: { backgroundColor: "#f8f9fa", borderRadius: "8px", border: "1px solid #e9ecef", overflow: "hidden" },
-  logsHeader: { padding: "1rem", backgroundColor: "#f8f9fa", borderBottom: "1px solid #e9ecef", fontWeight: "500" },
-  logsContent: { minHeight: "200px", maxHeight: "300px", overflowY: "auto", padding: "1rem", fontFamily: "monospace", fontSize: "0.85rem", backgroundColor: "#fff" },
-  logEntry: { padding: "0.25rem 0", borderBottom: "1px solid #f0f0f0" }
+  logsContainer: { backgroundColor: "var(--surface-alt)", borderRadius: "8px", border: "1px solid var(--border-color)", overflow: "hidden" },
+  logsHeader: { padding: "1rem", backgroundColor: "var(--surface-alt)", borderBottom: "1px solid var(--border-color)", fontWeight: "500" },
+  logsContent: { minHeight: "200px", maxHeight: "300px", overflowY: "auto", padding: "1rem", fontFamily: "monospace", fontSize: "0.85rem", backgroundColor: "var(--log-bg)", color: "var(--log-text)" },
+  logEntry: { padding: "0.25rem 0", borderBottom: "1px solid var(--border-color-light)" }
 }
 
 const NewServerLogsModal = ({ show, onHide, nodes, onSaveScean, setRunServer, configs, datasetConfig, postTraining }) => {
@@ -342,6 +342,21 @@ const NewServerLogsModal = ({ show, onHide, nodes, onSaveScean, setRunServer, co
     let buffer = shapLogBufferRef.current[idx] || ""
 
     // --------------------------------------------------------
+    // 0. MEDfl prints a single line, without JSON, when SHAP fails
+    // --------------------------------------------------------
+    const failure = data.match(/\[Server\/SHAP\][^\n]*?(aggregation failed:[^\n]*|No valid[^\n]*?SHAP results were returned\.?)/)
+    if (failure) {
+      setFederatedShapResults((prev) => {
+        const next = [...prev]
+        while (next.length <= idx) next.push(null)
+        next[idx] = { status: "failed", error: failure[1].trim(), timestamp: new Date() }
+        return next
+      })
+      shapLogBufferRef.current[idx] = ""
+      return
+    }
+
+    // --------------------------------------------------------
     // 1. Start collecting when the SHAP marker appears
     // --------------------------------------------------------
     if (data.includes(marker)) {
@@ -595,7 +610,7 @@ const NewServerLogsModal = ({ show, onHide, nodes, onSaveScean, setRunServer, co
       })
 
       parseFeatureImportanceLogs(data, idx)
-      // parseFederatedShapLogs(data, idx)
+      parseFederatedShapLogs(data, idx)
       parseFederatedHoldoutLogs(data, idx)
 
       if (data.includes("Server started with PID")) {
@@ -991,7 +1006,6 @@ const NewServerLogsModal = ({ show, onHide, nodes, onSaveScean, setRunServer, co
 
   // DO NOT TOUCH the body of this function per your request (left identical)
   const runServerWithMultipleConfigs = (conf, index) => {
-    alert(currentExecConfig)
     setIsListening(true)
     setWaitingForServer((prev) => {
       const next = ensureIndex(prev, index, false)
@@ -1042,7 +1056,8 @@ const NewServerLogsModal = ({ show, onHide, nodes, onSaveScean, setRunServer, co
           console.log("------------------------------ ==== json", json)
           setFederatedShapResults((prev) => {
             const next = [...prev]
-            next[index] = json?.shap_results || {}
+            // keep the result already read from the server logs when the answer has none
+            if (json?.shap_results) next[index] = json.shap_results
             return next
           })
           // also in the server logs, the answer arrives when the server stops
@@ -1558,7 +1573,7 @@ const NewServerLogsModal = ({ show, onHide, nodes, onSaveScean, setRunServer, co
                           </Tab.Pane>
                           <Tab.Pane eventKey="shap">
                             <div>
-                              <FederatedShapResults results={federatedShapResults[cfgIdx] || []}  scrollable={false}/>
+                              <FederatedShapResults results={federatedShapResults[cfgIdx] || null} scrollable={false} pendingMessage="SHAP results will appear at the end of the run." />
                             </div>
                           </Tab.Pane>
                           <Tab.Pane eventKey="holdout">
@@ -1602,7 +1617,7 @@ const NewServerLogsModal = ({ show, onHide, nodes, onSaveScean, setRunServer, co
                           </div>
                         ))
                       ) : (
-                        <div style={{ color: "#6c757d", fontStyle: "italic" }}>No logs yet. Start the server to see activity...</div>
+                        <div style={{ color: "var(--text-secondary)", fontStyle: "italic" }}>No logs yet. Start the server to see activity...</div>
                       )}
                     </div>
                   </div>

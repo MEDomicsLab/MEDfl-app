@@ -129,6 +129,11 @@
   color: rgb(0 0 0 / 70%);
 }
 
+/* "Simulation" and "Real world" titles of the scenes; the icon follows the text colour */
+[data-theme="dark"] .subFlow-title {
+  color: var(--text-primary);
+}
+
 .p-dialog .p-dialog-footer {
   padding-top: 1rem;
 }
