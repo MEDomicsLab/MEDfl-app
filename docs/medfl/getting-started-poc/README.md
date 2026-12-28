@@ -94,4 +94,10 @@ Build and run the experiment on your computer: two clients, an XGBoost model, an
 
 Run the same experiment on two real computers: one is the server and a client, the other is a client.
 {% endstep %}
+
+{% step %}
+### [3. Uninstall and clean up](3-uninstall.md)
+
+*(Optional)* When you are done, remove the PoC files, the client sites, the MEDfl app and Tailscale from your computers.
+{% endstep %}
 {% endstepper %}

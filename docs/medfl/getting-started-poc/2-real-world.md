@@ -217,3 +217,4 @@ You have built a federated experiment, trained an XGBoost model on two clients w
 * Go further with a complete study: [Mortality Prediction PoC (MIMIC)](../poc/README.md): nine clients, transfer learning, differential privacy and a full results analysis.
 * Learn every option of a simulation: [Simulation tutorial](../tutorials/simulation/README.md).
 * Understand the two modes: [Simulation vs real world](../concepts/simulation-vs-real-world.md).
+* When you are done: [Uninstall and clean up](3-uninstall.md) removes the PoC files, the sites, the app and Tailscale.

@@ -1,7 +1,9 @@
+<!-- TODO: uncomment when the header image is present.
 <p align="center">
-  <!-- TODO: header image (e.g. .github/assets/readme/MEDfl_Header.png) -->
-  <img src="" width="100%" alt="MEDfl: Federated Learning for Medicine / The Application">
+  <img src=".github/assets/readme/MEDfl_Header.png" width="100%" alt="MEDfl: Federated Learning for Medicine / The Application">
 </p>
+-->
+<h1 align="center">MEDfl</h1>
 
 <p align="center"><strong>A desktop application for federated learning in medical research.</strong></p>
 
@@ -12,7 +14,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/MEDomicsLab/MEDfl-app" alt="License"></a>
 </p>
 
-<!-- Equal insets center the borderless links and demo as a group on desktop. -->
+<!-- TODO: uncomment when the animated demo is present.
 <div>
   <picture>
     <source media="(min-width: 1150px)" srcset=".github/assets/readme/layout-spacer.svg" width="15%" height="204">
@@ -24,16 +26,16 @@
     <source media="(min-width: 850px)" srcset=".github/assets/readme/layout-spacer.svg" width="8%" height="204">
     <img src=".github/assets/readme/layout-spacer.svg" align="right" width="0" height="0" alt="">
   </picture>
-  <!-- TODO: animated demo of the interface (e.g. .github/assets/readme/medfl_gui.gif), in the three srcset/src below -->
-  <a href="">
+  <a href=".github/assets/readme/medfl_gui.gif">
     <picture>
-      <source media="(min-width: 1150px)" srcset="" width="41%">
-      <source media="(min-width: 850px)" srcset="" width="43%">
-      <img src="" align="right" width="48%" alt="Animated demo of the MEDfl app interface">
+      <source media="(min-width: 1150px)" srcset=".github/assets/readme/medfl_gui.gif" width="41%">
+      <source media="(min-width: 850px)" srcset=".github/assets/readme/medfl_gui.gif" width="43%">
+      <img src=".github/assets/readme/medfl_gui.gif" align="right" width="48%" alt="Animated demo of the MEDfl app interface">
     </picture>
   </a>
   <br><br>
 </div>
+-->
 
 <p>
   <picture><img src=".github/assets/readme/book-open.svg" width="20" height="20" alt="" align="absmiddle"></picture>&nbsp;&nbsp;&nbsp;<a href="https://medomicslab.gitbook.io/medfl-app-docs">Documentation</a>
@@ -56,14 +58,15 @@
 <br clear="all">
 
 ## <a id="table-of-contents"></a><img src=".github/assets/readme/list-tree.svg" width="28" height="28" alt="" align="absmiddle"> Table of Contents
-  * [Introduction](#introduction)
-  * [Installation](#installation)
-  * [Proofs of concept](#proofs-of-concept)
-  * [Documentation](#documentation)
-  * [Getting help](#getting-help)
-  * [Contributing](#contributing)
-  * [Citation](#citation)
-  * [License](#license)
+
+- [Introduction](#introduction)
+- [Installation](#installation)
+- [Proofs of concept](#proofs-of-concept)
+- [Documentation](#documentation)
+- [Getting help](#getting-help)
+- [Contributing](#contributing)
+- [Citation](#citation)
+- [License](#license)
 
 ## <a id="introduction"></a><img src=".github/assets/readme/compass.svg" width="28" height="28" alt="" align="absmiddle"> Introduction
 
@@ -122,14 +125,14 @@ Setting up a federated study is still hard: it takes programming, networking and
 
 #### <a id="supported-operating-systems"></a> Supported operating systems
 
-| Operating system | Installer |
-| --- | --- |
-| Windows 10 or 11 (64-bit) | `.exe` |
-| Ubuntu 22.04 or later (64-bit) | `.deb` |
-| macOS (Apple silicon) | `.pkg` (recommended) or `.dmg` |
+| Operating system               | Installer                      |
+| ------------------------------ | ------------------------------ |
+| Windows 10 or 11 (64-bit)      | `.exe`                         |
+| Ubuntu 22.04 or later (64-bit) | `.deb`                         |
+| macOS (Apple silicon)          | `.pkg` (recommended) or `.dmg` |
 
 > [!NOTE]
-> The installers are not signed yet. On **Windows**, if *Windows protected your PC* appears, click **More info**, then **Run anyway**. On **macOS**, allow the installer in **System Settings → Privacy & Security → Open Anyway**, then after installing run `sudo xattr -cr /Applications/MEDfl.app` in the Terminal.
+> The installers are not signed yet. On **Windows**, if _Windows protected your PC_ appears, click **More info**, then **Run anyway**. On **macOS**, allow the installer in **System Settings → Privacy & Security → Open Anyway**, then after installing run `sudo xattr -cr /Applications/MEDfl.app` in the Terminal.
 
 #### <a id="requirements"></a> Requirements
 
@@ -142,8 +145,7 @@ Setting up a federated study is still hard: it takes programming, networking and
 <details>
 <summary>Build and run locally, including development setup and installer builds</summary>
 
-
-Prerequisites: [Git](https://git-scm.com/), [Node.js 18 or later](https://nodejs.org/) and [Go 1.22 or later](https://go.dev/doc/install) ([Go 1.24 or later on macOS](https://go.dev/doc/install)). Native npm packages also need the C++ build tools: the *Desktop development with C++* workload of Visual Studio on Windows, `xcode-select --install` on macOS, `build-essential` on Linux.
+Prerequisites: [Git](https://git-scm.com/), [Node.js 18 or later](https://nodejs.org/) and [Go 1.22 or later](https://go.dev/doc/install) ([Go 1.24 or later on macOS](https://go.dev/doc/install)). Native npm packages also need the C++ build tools: the _Desktop development with C++_ workload of Visual Studio on Windows, `xcode-select --install` on macOS, `build-essential` on Linux.
 
 ```bash
 git clone https://github.com/MEDomicsLab/MEDfl-app.git
@@ -194,6 +196,7 @@ Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code 
 If you use MEDfl in your research, please cite it using:
 
 <!-- TODO: replace with the MEDfl reference (paper, DOI) when it is available -->
+
 ```bibtex
 @misc{sahbi2026medfl,
   title  = {{MEDfl}: Federated Learning for Medicine},
