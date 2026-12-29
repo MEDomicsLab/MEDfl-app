@@ -1,12 +1,11 @@
 import React from "react"
-import { FaFileCsv, FaDatabase, FaTable, FaCheckCircle, FaTimesCircle } from "react-icons/fa"
+import { FaFileCsv, FaDatabase, FaCheckCircle, FaTimesCircle } from "react-icons/fa"
 
 /**
  * Props:
  *  data = {
  *    path, exists, file_size_bytes, modified_time,
  *    n_rows, n_cols, columns: string[],
- *    head: Array<Record<string, any>>,
  *    null_counts: Record<string, number>,
  *    numeric_summary: Record<string, Record<string, number>>
  *  }
@@ -14,7 +13,7 @@ import { FaFileCsv, FaDatabase, FaTable, FaCheckCircle, FaTimesCircle } from "re
 const DatasetInfo = ({ data, resumed = false, title = "Dataset Information" }) => {
   if (!data) return null
 
-  const { path, exists, file_size_bytes, modified_time, n_rows, n_cols, columns = [], head = [], null_counts = {}, numeric_summary = {}, engine } = data
+  const { path, exists, file_size_bytes, modified_time, n_rows, n_cols, columns = [], null_counts = {}, numeric_summary = {}, engine } = data
 
   const formatFileSize = (bytes) => {
     if (bytes == null) return "-"
@@ -132,40 +131,6 @@ const DatasetInfo = ({ data, resumed = false, title = "Dataset Information" }) =
 
           {!resumed && (
             <>
-              {/* Head preview */}
-              <h5 style={sectionTitleStyle}>
-                <FaTable />
-                First 5 Rows
-              </h5>
-              <div className="table-responsive">
-                <table className="table table-striped table-bordered table-hover table-sm">
-                  <thead className="thead-light">
-                    <tr>
-                      {columns.map((col) => (
-                        <th key={col}>{col}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {head.length ? (
-                      head.map((row, idx) => (
-                        <tr key={idx}>
-                          {columns.map((col) => (
-                            <td key={col}>{row && row[col] !== undefined && row[col] !== null ? String(row[col]) : ""}</td>
-                          ))}
-                        </tr>
-                      ))
-                    ) : (
-                      <tr>
-                        <td colSpan={columns.length} className="text-center text-muted">
-                          No preview data
-                        </td>
-                      </tr>
-                    )}
-                  </tbody>
-                </table>
-              </div>
-
               {/* Null counts */}
               <h5 style={sectionTitleStyle}>Null Counts</h5>
               <div className="table-responsive">
@@ -219,7 +184,7 @@ const DatasetInfo = ({ data, resumed = false, title = "Dataset Information" }) =
                     {!Object.keys(numeric_summary).length && (
                       <tr>
                         <td colSpan={1 + statKeys.length} className="text-center text-muted">
-                          No numeric summary available
+                          No numeric summary available (columns with fewer than 20 values are not summarized)
                         </td>
                       </tr>
                     )}

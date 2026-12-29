@@ -26,13 +26,14 @@ With transfer learning off, the node shows the settings of the **MEDfl custom mo
 | --- | --- |
 | **optimizer** | **Adam**, **SGD** or **RMSprop**. |
 | **learning rate** | Learning rate of the optimizer, for example `0.001`. |
+| **Positive class weight** | Weight of the positive samples in the loss. `1` (default): no weighting. Above 1, missing a positive sample costs more: useful when positive samples are rare. |
 | **Local epochs** | Number of passes over its own data that each site makes in each round. 1 if empty. |
 
 {% hint style="info" %}
 **The network itself is fixed in real-world mode.** The sites train MEDfl's default network: two hidden layers of 64 and 32 neurons, with batch normalization. **Number of layers** and **Hidden size** are shown on the node but not used by a real-world run. To train a network of your own size, train it in simulation and start from it with [transfer learning](#transfer-learning).
 {% endhint %}
 
-You can fill the optimizer and the learning rate from a simulation [hyperparameter optimization](../../simulation/3-hyperparameter-optimization.md): pick its `.medflopt` file under **Optimization results files**.
+You can fill the optimizer, the learning rate and the class weight from a simulation [hyperparameter optimization](../../simulation/3-hyperparameter-optimization.md): pick its `.medflopt` file under **Optimization results files**.
 
 ### Transfer learning
 
@@ -44,6 +45,7 @@ With **Activate Transfer Learning**, the sites start from the weights of a neura
 | **optimizer** | **Adam**, **SGD** or **RMSprop**. |
 | **learning rate** | Learning rate of the optimizer. Often smaller than for training from scratch, for example `0.001`. |
 | **Threshold** | Decision threshold used for the metrics during training. Default 0.5. |
+| **Positive class weight** | Weight of the positive samples in the loss. `1` (default): no weighting. Above 1, missing a positive sample costs more: useful when positive samples are rare. |
 | **Local epochs** | Local training epochs of each site in each round. |
 
 When you select the file, a blue message confirms what it contains, for example: *Simulation model: predicts "oym", 30 features, 2 × 64 hidden layers*.
@@ -58,6 +60,10 @@ The simulation model brings three things to the sites:
 **Only `.medflmodel` files are accepted** in real-world mode. A plain PyTorch file (`.pth`, `.pt`) does not record the order of the features nor the preprocessing, so the sites could not use it correctly. Save your simulation model with **Save the final model** to get a `.medflmodel` file.
 
 Transfer learning also needs a recent MEDfl version on the coordinator and on every site.
+{% endhint %}
+
+{% hint style="warning" %}
+The **optimizer**, **learning rate** and **Positive class weight** need MEDfl `2.1.1` or later on every site. Older sites ignore them and always train with SGD, a learning rate of 0.01 and no weighting. Update the sites with a new setup script.
 {% endhint %}
 
 ## XGBoost

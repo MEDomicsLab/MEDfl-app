@@ -41,6 +41,12 @@ Before running, check that:
 If the configurations contain an **Optimize** node, the button reads **Optimise hyperparameters** and the run performs the optimization instead. See [Hyperparameter optimization](3-hyperparameter-optimization.md).
 {% endhint %}
 
+### Generate the code (optional)
+
+At the top of the window, **Generate code** writes a configuration as a Jupyter notebook, to reproduce the experiment outside the app or to see how MEDfl is called. Save the scene first, choose the pipeline, then click **Generate Code**.
+
+The notebook is saved as `EXPERIMENTS/FL/Notebooks/<scene name>/Simulation_pipeline1.ipynb` (`Optimization_pipeline1.ipynb` when the configuration has an **Optimize** node). It uses its own database file, created next to it. If you move the notebook, move the `medfl_helpers` folder with it: the post-training options use it.
+
 ## Step 4. Follow the progress
 
 A progress bar at the bottom of the scene shows the current step and the percentage. The configurations run **one after another**. For each one, the steps are:

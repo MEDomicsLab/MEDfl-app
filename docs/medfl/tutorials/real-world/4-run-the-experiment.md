@@ -26,7 +26,7 @@ Click **Run** <i class="fa-circle-play">:circle-play:</i> at the top right of th
 
 ### Generate the code (optional)
 
-At the top of the window, **Generate code** writes the code of a configuration as two Jupyter notebooks: one for the server and one for the clients. Choose the pipeline and click **Generate Code**. The notebooks `Server.ipynb` and `Client.ipynb` are saved in the `notebooks` folder of the scene.
+At the top of the window, **Generate code** writes the code of a configuration as two Jupyter notebooks: one for the server and one for the clients. Choose the pipeline and click **Generate Code**. The notebooks are saved in the `notebooks` folder of the scene, with the number of the pipeline: `Server_pipeline1.ipynb` and `Client_pipeline1.ipynb` for **Pipeline 1**. In the client notebook, set `data_path` to the dataset of the site.
 
 Use them to reproduce the experiment outside the app, or to see how MEDfl is called.
 

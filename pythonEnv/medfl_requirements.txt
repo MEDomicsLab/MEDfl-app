@@ -5,7 +5,7 @@
 # pythonCode/modules/medfl/agent/medfl_agent_rebuilt.py).
 
 # Federated learning
-MEDfl==2.1.0.dev0
+MEDfl==2.1.1
 flwr[simulation]==1.18.0
 opacus==1.5.4
 torch==2.8.0

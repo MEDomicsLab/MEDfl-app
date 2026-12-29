@@ -29,9 +29,10 @@ With transfer learning off, the node shows the settings of the **MEDfl custom mo
 | **Hidden size** | Number of neurons in each hidden layer. |
 | **optimizer** | **Adam**, **SGD** or **RMSprop**. |
 | **learning rate** | Learning rate of the optimizer, for example `0.001`. |
+| **Positive class weight** | Weight of the positive samples in the loss. `1` (default): no weighting. Above 1, missing a positive sample costs more: useful when positive samples are rare. |
 | **Local epochs** | Number of passes over its own data that each client makes in each round. 1 if empty. |
 
-**Fill the settings from an optimization:** under **Optimization results files**, pick a `.medflopt` file. The app fills Number of layers, Hidden size, optimizer and learning rate with the best values found. The list shows the files of `EXPERIMENTS/FL/Optimization`. See [Hyperparameter optimization](../3-hyperparameter-optimization.md).
+**Fill the settings from an optimization:** under **Optimization results files**, pick a `.medflopt` file. The app fills Number of layers, Hidden size, optimizer, learning rate and Positive class weight with the best values found. The list shows the files of `EXPERIMENTS/FL/Optimization`. See [Hyperparameter optimization](../3-hyperparameter-optimization.md).
 
 ### Transfer learning
 
@@ -43,6 +44,7 @@ With **Activate Transfer Learning**, the model starts from the weights of a pret
 | **Number of layers**, **Hidden size** | Read from the file and filled automatically. A blue message confirms: *Architecture read from the file (N input features)*. |
 | **optimizer** | **Adam**, **SGD** or **RMSprop**. |
 | **learning rate** | Learning rate of the optimizer. Often smaller than for training from scratch. |
+| **Positive class weight** | Weight of the positive samples in the loss. `1` (default): no weighting. Above 1, missing a positive sample costs more: useful when positive samples are rare. |
 | **Local epochs** | Local training epochs of each client in each round. |
 
 The pretrained model must:
@@ -55,9 +57,14 @@ If one of these rules is not met, the app shows an error when you select the fil
 
 ## XGBoost
 
-| Setting | Description |
-| --- | --- |
-| **xgb_local_num_boost_round** | Number of boosting rounds (trees) each client adds in each federated round. |
+| Setting | Description | Default |
+| --- | --- | --- |
+| **xgb_eval_metric** | Metric used by XGBoost to evaluate the model: `auc`, `logloss`, `rmse`, `mae` or `mlogloss`. | auc |
+| **xgb_local_num_boost_round** | Number of boosting rounds (trees) each client adds in each federated round. | 10 |
+| **xgb_max_depth** | Maximum depth of each tree. | 6 |
+| **xgb_eta** | Learning rate. | 0.1 |
+
+The defaults are the same as in real-world mode.
 
 XGBoost runs as binary classification. Differential privacy does not apply to XGBoost.
 

@@ -144,6 +144,7 @@ class GoExecScriptRunPipelineFromMEDfl(GoExecutionScript):
             id_col=json_config['id_col'],
             client_fractions=json_config['client_fractions'],
             **self._transfer_strategy_settings(),
+            **self._class_weight_setting(json_config),
         )
 
         holdout_config = build_holdout_config(json_config)
@@ -160,6 +161,16 @@ class GoExecScriptRunPipelineFromMEDfl(GoExecutionScript):
         )
         self.server = server
         server.start()
+
+    def _class_weight_setting(self, json_config):
+        """Weight of the positive samples in the clients' loss, for the MEDfl strategy (1: no weighting)."""
+        pos_weight = json_config.get("pos_weight", 1)
+        if pos_weight == 1:
+            return {}
+        import inspect
+        if "pos_weight" not in inspect.signature(Strategy.__init__).parameters:
+            raise ValueError("The MEDfl version installed with the app cannot use a positive class weight. Update MEDfl.")
+        return {"pos_weight": pos_weight}
 
     def _transfer_strategy_settings(self):
         """Architecture and preprocessing of the pretrained simulation model, for the MEDfl strategy."""

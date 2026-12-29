@@ -48,7 +48,7 @@ LOG_FILE  = os.path.join(LOG_DIR, "client.log")
 AGENT_LOG = os.path.join(LOG_DIR, "agent.log")
 
 # Required MEDfl version (can be overridden by env)
-REQUIRED_MEDFL_VERSION = _setting("MEDFL_VERSION", "medfl_version", "2.1.0.dev0")
+REQUIRED_MEDFL_VERSION = _setting("MEDFL_VERSION", "medfl_version", "2.1.1")
 
 # Local holdout file for the federated holdout test (inside DATA_DIR)
 DEFAULT_HOLDOUT_FILE = "holdout.csv"
@@ -443,7 +443,15 @@ def kill_pid(pid: int, timeout: float = 10.0) -> bool:
  
 # ---------- Core logic ----------
  
-def compute_csv_stats(path: str, sample_rows: int = 5) -> Dict[str, Any]:
+# A column with fewer values has no numeric summary: it would describe individual patients
+MIN_SUMMARY_VALUES = 20
+
+
+def compute_csv_stats(path: str) -> Dict[str, Any]:
+    """
+    Summary of a CSV file, sent to the coordinator. It must never contain rows of the file, nor the
+    minimum and maximum of a column (values of individual patients).
+    """
     stats: Dict[str, Any] = {}
     path = os.path.abspath(path)
     stats["path"] = path
@@ -466,10 +474,10 @@ def compute_csv_stats(path: str, sample_rows: int = 5) -> Dict[str, Any]:
         stats["columns"] = list(map(str, df.columns.tolist()))
         stats["dtypes"] = {c: str(t) for c, t in df.dtypes.items()}
         stats["null_counts"] = {c: int(df[c].isna().sum()) for c in df.columns}
-        stats["head"] = df.head(sample_rows).to_dict(orient="records")
         num_cols = df.select_dtypes(include=["number"])
+        num_cols = num_cols.loc[:, num_cols.count() >= MIN_SUMMARY_VALUES]
         if not num_cols.empty:
-            desc = df.select_dtypes(include=["number"]).describe().to_dict()
+            desc = num_cols.describe().drop(index=["min", "max"]).to_dict()
             stats["numeric_summary"] = {k: {kk: (float(vv) if hasattr(vv, "__float__") else vv)
                                             for kk, vv in d.items()} for k, d in desc.items()}
         stats["engine"] = "pandas"
@@ -480,17 +488,14 @@ def compute_csv_stats(path: str, sample_rows: int = 5) -> Dict[str, Any]:
     n_rows = 0
     columns = []
     null_counts = defaultdict(int)
-    head = []
     with open(path, newline="", encoding="utf-8") as f:
         reader = csv.reader(f)
         try:
             columns = next(reader)
         except StopIteration:
             columns = []
-        for i, row in enumerate(reader):
+        for row in reader:
             n_rows += 1
-            if i < sample_rows:
-                head.append(dict(zip(columns, row)))
             for c, v in zip(columns, row):
                 if v == "" or v.lower() == "na" or v.lower() == "null":
                     null_counts[c] += 1
@@ -498,7 +503,6 @@ def compute_csv_stats(path: str, sample_rows: int = 5) -> Dict[str, Any]:
     stats["n_cols"] = len(columns)
     stats["columns"] = columns
     stats["null_counts"] = dict(null_counts)
-    stats["head"] = head
     stats["engine"] = "csv"
     return stats
  
@@ -827,11 +831,10 @@ async def connect_to_server():
                             rid = msg.get("rid")
                             args = msg.get("args", {}) or {}
                             lines = int(args.get("lines", 200))
-                            log_path = args.get("log_path") or LOG_FILE
+                            # only the agent's own log: a path chosen by the coordinator could be the dataset
+                            log_path = LOG_FILE
                             log(f"[agent] GET_LOG received rid={rid} lines={lines} path={log_path}")
                             try:
-                                if not os.path.isabs(log_path):
-                                    log_path = os.path.abspath(log_path)
                                 if os.path.exists(log_path):
                                     try:
                                         stt = os.stat(log_path)

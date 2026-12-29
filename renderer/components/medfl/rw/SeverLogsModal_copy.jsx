@@ -31,12 +31,13 @@ import { Message } from "primereact/message"
 
 import { Form, Button } from "react-bootstrap"
 
-import { buildNotebookText, buildServerNotebookText, buildXgbServerNotebookText } from "../../../utilities/medfl/flUtils"
+import { baseName, buildNotebookText, buildServerNotebookText, buildXgbServerNotebookText, fileStem, parentFolder, positiveClassWeight } from "../../../utilities/medfl/flUtils"
 import XGBoostFeatureImportance from "./XGBoostFeatureImportance"
 import FederatedShapResults from "../ShapResults"
 import FederatedHoldoutResults from "./FederatedHoldoutResults"
-import { buildPostTrainingConfig, REAL_WORLD_MODELS_FOLDER } from "../postTraining/postTraining"
+import { buildPostTrainingConfig, REAL_WORLD_MODELS_FOLDER, THRESHOLD_CRITERIA, THRESHOLD_SOURCES } from "../postTraining/postTraining"
 import { FaClipboardCheck } from "react-icons/fa"
+import { requestTailscale } from "./tailscale"
 
 // The MEDfl server prints the federated holdout results as JSON on a line starting with this marker
 const HOLDOUT_LOG_MARKER = "[Server/Holdout] FEDERATED_HOLDOUT_RESULT "
@@ -48,6 +49,24 @@ const ensureIndex = (arr, index, initValue) => {
   return next
 }
 const pushUniqueBy = (list, item, pred) => (list.some(pred) ? list : [...list, item])
+
+// HoldoutConfig() arguments of the generated notebook, as rw_holdout.py builds them
+const holdoutNotebookConfig = (holdout) => {
+  if (!holdout) return null
+  const number = (value, defaultValue) => (value === undefined || value === null || value === "" ? defaultValue : Number(value))
+  const config = {
+    threshold: number(holdout.threshold, 0.5),
+    num_bins: number(holdout.numBins, 100),
+    minimum_samples: number(holdout.minimumSamples, 10),
+    include_client_results: String(holdout.includeClientResults ?? true).toLowerCase() !== "false"
+  }
+  if (holdout.thresholdSource === THRESHOLD_SOURCES.optimized) {
+    config.threshold_source = "optimized"
+    config.threshold_criterion = [THRESHOLD_CRITERIA.targetSensitivity, "target_sensitivity"].includes(holdout.thresholdCriterion) ? "target_sensitivity" : "youden"
+    config.target_sensitivity = number(holdout.targetSensitivity, 0.9)
+  }
+  return config
+}
 
 const styles = {
   logsContainer: { backgroundColor: "var(--surface-alt)", borderRadius: "8px", border: "1px solid var(--border-color)", overflow: "hidden" },
@@ -157,7 +176,7 @@ const NewServerLogsModal = ({ show, onHide, nodes, onSaveScean, setRunServer, co
   const modelSavingFields = (index) => ({
     flModelSaving: experimentConfig?.[index]?.flModelSaving || { saveModel: false },
     modelsFolder: globalData?.["ROOT"]?.path ? `${globalData["ROOT"].path}/EXPERIMENTS/FL/Models/${REAL_WORLD_MODELS_FOLDER}` : "",
-    sceneName: configPath ? configPath.slice(configPath.lastIndexOf("/") + 1).replace(/\.[^.]*$/, "") : "",
+    sceneName: configPath ? fileStem(configPath) : "",
     configIndex: index,
     configCount: experimentConfig?.length || 1
   })
@@ -944,6 +963,7 @@ const NewServerLogsModal = ({ show, onHide, nodes, onSaveScean, setRunServer, co
         threshold: modelConfigs[0]?.data.internal.settings.Threshold || 0.5,
         optimizer: modelConfigs[0]?.data.internal.settings.optimizer || "SGD",
         learning_rate: Number(modelConfigs[0]?.data.internal.settings["learning rate"]) > 0 ? Number(modelConfigs[0]?.data.internal.settings["learning rate"]) : 0.01,
+        pos_weight: positiveClassWeight(modelConfigs[0]?.data.internal.settings),
         datasetConfig: datasetConfig
       },
       (json) => {
@@ -1037,6 +1057,7 @@ const NewServerLogsModal = ({ show, onHide, nodes, onSaveScean, setRunServer, co
           threshold: conf.flModelNode.Threshold || 0.5,
           optimizer: conf.flModelNode.optimizer || "SGD",
           learning_rate: Number(conf.flModelNode["learning rate"]) > 0 ? Number(conf.flModelNode["learning rate"]) : 0.01,
+          pos_weight: positiveClassWeight(conf.flModelNode),
 
           features: conf.mlStrategyNode.selectedColumns.join(","),
           target: conf.mlStrategyNode.targetColumn || "label",
@@ -1140,7 +1161,8 @@ const NewServerLogsModal = ({ show, onHide, nodes, onSaveScean, setRunServer, co
               "/medfl/rw/ws/run/" + pageId,
               {
                 id: client,
-                ServerAddr: "100.65.215.27:808" + String(index),
+                // the Go server replaces 0.0.0.0 with the Tailscale address of this computer
+                ServerAddr: "0.0.0.0:808" + String(index),
                 DP: "none",
                 model_type: conf.flModelNode.modelType,
                 // the agent looks for this file in its data folder
@@ -1240,13 +1262,13 @@ const NewServerLogsModal = ({ show, onHide, nodes, onSaveScean, setRunServer, co
       const idx = currentExecConfig
       let dirPath = ""
       if (configPath && configPath !== "") {
-        dirPath = configPath.substring(0, configPath.lastIndexOf("/"))
+        dirPath = parentFolder(configPath)
       } else {
         dirPath = savingPath !== "" ? savingPath : await onSaveScean(fileName)
         setSavingPath(dirPath)
       }
       const data = {
-        config: { strategy, numRounds, id: dirPath.slice(dirPath.lastIndexOf("/") + 1), index: idx },
+        config: { strategy, numRounds, id: baseName(dirPath), index: idx },
         devices,
         trainingResults: trainingresults[idx] || [],
         evaluationResults: roundResults[idx] || [],
@@ -1267,20 +1289,69 @@ const NewServerLogsModal = ({ show, onHide, nodes, onSaveScean, setRunServer, co
     }
   }
 
-  const handleGenerate = async () => {
-    const conf = experimentConfig[currentExecConfig]
-    const isXgb = conf?.flModelNode?.modelType === "xgboost"
-    const numClients = conf?.flrwNetworkNode?.clients?.length || 1
-    const port = Number("808" + String(currentExecConfig))
+  // address the client sites use to reach the server of this computer
+  const getCoordinatorHost = async () => {
+    try {
+      const status = await requestTailscale(port, "/medfl/tailscale/status/", pageId, { credentials: null })
+      return status?.self?.ip || null
+    } catch (err) {
+      console.error(err)
+      return null
+    }
+  }
 
-    let noteBook = buildNotebookText({
-      server_address: "100.65.215.27:8080",
-      data_path: "./client1.csv"
+  const handleGenerate = async () => {
+    try {
+      await generateNotebooks(Number(configToCode))
+    } catch (err) {
+      console.error(err)
+      toast.error("The notebooks could not be generated: " + (err?.message || err))
+    }
+  }
+
+  const generateNotebooks = async (configIndex) => {
+    const conf = experimentConfig?.[configIndex]
+    if (!conf?.flModelNode || !conf?.mlStrategyNode || !conf?.flRunServerNode || !conf?.flrwNetworkNode) {
+      toast.error(`Pipeline ${configIndex + 1} is not complete: connect its network, dataset, model and strategy nodes first`)
+      return
+    }
+    const problem = transferLearningProblem(conf)
+    if (problem) {
+      toast.error(`Pipeline ${configIndex + 1}: ${problem}`)
+      return
+    }
+    const isXgb = conf.flModelNode.modelType === "xgboost"
+    const numClients = conf.flrwNetworkNode.clients?.length || 1
+    // same port as the run of this configuration
+    const serverPort = Number("808" + String(configIndex))
+
+    const holdoutNode = conf.flRwHoldoutNode
+    const coordinatorHost = await getCoordinatorHost()
+    const noteBook = buildNotebookText({
+      server_address: `${coordinatorHost || "COORDINATOR_IP"}:${serverPort}`,
+      data_path: "./client1.csv",
+      model_type: isXgb ? "xgboost" : "nn",
+      // no holdout file when only the threshold is optimized
+      holdout_path: holdoutNode && !holdoutNode.thresholdOnly ? "./" + (holdoutNode.holdoutFileName || "holdout.csv") : null
     })
 
+    // same model name as rw_model_saving.py
+    const saving = modelSavingFields(configIndex)
+    const customName = String(saving.flModelSaving.modelName || "").trim()
+    const modelSaving = saving.flModelSaving.saveModel
+      ? {
+          models_folder: saving.modelsFolder,
+          name: customName ? (saving.configCount > 1 ? `${customName}_config${configIndex + 1}` : customName) : `${saving.sceneName || "real_world"}_config${configIndex + 1}`,
+          add_timestamp: !customName
+        }
+      : null
+    if (modelSaving && !modelSaving.models_folder) throw new Error("the models folder of the workspace was not found")
+
+    const target = conf.mlStrategyNode.targetColumn || "label"
     const commonStrategyFields = {
-      features: conf?.mlStrategyNode?.selectedColumns?.join(",") || "",
-      target: conf?.mlStrategyNode?.targetColumn || "label",
+      // the XGBoost server script removes the target from the features
+      features: (conf.mlStrategyNode.selectedColumns || []).filter((column) => !isXgb || column !== target).join(","),
+      target,
       val_fraction: conf?.mlStrategyNode?.validationFraction ?? 0.1,
       test_fraction: conf?.mlStrategyNode?.testFraction ?? 0.1,
       split_mode: conf?.mlStrategyNode?.splitMode || "global",
@@ -1292,9 +1363,11 @@ const NewServerLogsModal = ({ show, onHide, nodes, onSaveScean, setRunServer, co
     if (isXgb) {
       servernoteBook = buildXgbServerNotebookText({
         host: "0.0.0.0",
-        port,
+        port: serverPort,
         num_rounds: conf?.flRunServerNode.numRounds || 10,
         shap: conf?.flShapNode || null,
+        holdout: holdoutNotebookConfig(holdoutNode),
+        model_saving: modelSaving,
         strategy: {
           mode: conf?.flModelNode.xgb_mode || "bagging",
           task: conf?.flModelNode.xgb_task || "binary",
@@ -1312,7 +1385,7 @@ const NewServerLogsModal = ({ show, onHide, nodes, onSaveScean, setRunServer, co
           min_evaluate_clients: numClients,
           min_available_clients: numClients,
           threshold: conf?.flModelNode.Threshold || 0.5,
-          saveOnRounds: conf?.flRunServerNode.saveOnRounds || 1,
+          saveOnRounds: conf?.flRunServerNode.numRounds || 10,
           total_rounds: conf?.flRunServerNode.numRounds || 10,
           ...commonStrategyFields
         }
@@ -1320,11 +1393,13 @@ const NewServerLogsModal = ({ show, onHide, nodes, onSaveScean, setRunServer, co
     } else {
       servernoteBook = buildServerNotebookText({
         host: "0.0.0.0",
-        port,
+        port: serverPort,
         num_rounds: conf?.flRunServerNode.numRounds || 10,
         use_transfer_learning: conf?.flModelNode.activateTl == "true",
         pretrained_model_path: conf?.flModelNode.file?.path || "",
         shap: conf?.flShapNode || null,
+        holdout: holdoutNotebookConfig(holdoutNode),
+        model_saving: modelSaving,
         strategy: {
           name: conf?.flRunServerNode.strategy || "FedAvg",
           fraction_fit: conf?.flRunServerNode.fractionFit || 1,
@@ -1335,35 +1410,30 @@ const NewServerLogsModal = ({ show, onHide, nodes, onSaveScean, setRunServer, co
           threshold: conf?.flModelNode.Threshold || 0.5,
           learning_rate: Number(conf?.flModelNode["learning rate"]) > 0 ? Number(conf?.flModelNode["learning rate"]) : 0.01,
           optimizer_name: conf?.flModelNode.optimizer || "SGD",
-          saveOnRounds: conf?.flRunServerNode.saveOnRounds || 11,
-          savingPath: null,
+          pos_weight: positiveClassWeight(conf?.flModelNode),
+          // only the final round is saved, when "Save the final model" is on
+          saveOnRounds: conf?.flRunServerNode.numRounds || 10,
           total_rounds: conf?.flRunServerNode.numRounds || 10,
           ...commonStrategyFields
         }
       })
     }
 
-    console.log(noteBook)
-
-    console.log(servernoteBook)
-
-    let dirPath
-    if (configPath && configPath !== "") {
-      // opened scene: its folder, next to the .rwfl file
-      dirPath = configPath.substring(0, configPath.lastIndexOf("/"))
-    } else {
-      dirPath = savingPath != "" ? savingPath : await onSaveScean("FL_code")
-    }
-
-    console.log(dirPath)
-
-    // a scene folder can miss its notebooks folder (e.g. a .rwfl moved by hand)
-    MedDataObject.createFolderFromPath(dirPath + "/notebooks")
-    await MedDataObject.writeFileSync(servernoteBook, dirPath + "/notebooks", "Server", "ipynb")
-    await MedDataObject.writeFileSync(noteBook, dirPath + "/notebooks", "Client", "ipynb")
+    // opened scene: its folder, next to the .rwfl file
+    let dirPath = configPath ? parentFolder(configPath) : savingPath
+    if (!dirPath) dirPath = await onSaveScean("FL_code")
+    if (!dirPath) throw new Error("the scene could not be saved")
     setSavingPath(dirPath)
 
-    toast.success(`Notebooks saved to ${dirPath}`)
+    // a scene folder can miss its notebooks folder (e.g. a .rwfl moved by hand)
+    const notebooksPath = dirPath + "/notebooks"
+    const suffix = `_pipeline${configIndex + 1}`
+    MedDataObject.createFolderFromPath(notebooksPath)
+    await MedDataObject.writeFileSync(servernoteBook, notebooksPath, "Server" + suffix, "ipynb")
+    await MedDataObject.writeFileSync(noteBook, notebooksPath, "Client" + suffix, "ipynb")
+
+    toast.success(`Server${suffix}.ipynb and Client${suffix}.ipynb saved to ${notebooksPath}`)
+    if (!coordinatorHost) toast.warn("The Tailscale address of this computer was not found: replace COORDINATOR_IP in the client notebook")
   }
   return (
     <div>

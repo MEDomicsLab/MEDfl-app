@@ -12,7 +12,7 @@ import { FlowFunctionsContext } from "../../flow/context/flowFunctionsContext"
  * {
  *   path, exists, file_size_bytes, modified_time,
  *   n_rows, n_cols, columns: string[],
- *   head, null_counts, numeric_summary, engine
+ *   null_counts, numeric_summary, engine
  *   holdout: same shape, stats of the holdout file (absent with older agents)
  * }
  * holdoutFileName: holdout file looked for on each agent

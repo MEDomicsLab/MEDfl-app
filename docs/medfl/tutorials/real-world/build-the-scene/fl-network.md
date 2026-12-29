@@ -41,7 +41,7 @@ The toolbar of the sub-scene:
 
 1. Click **Check Network**. The **Federated Learning Network Check** window opens with the list of connected sites.
 2. Tick **Use** for each site that takes part (or **Select all**).
-3. Click **Launch Check**. Each selected site sends a summary of its data (never its rows).
+3. Click **Launch Check**. Each selected site sends a summary of its data: never its rows, nor the minimum and maximum of a column. Columns with fewer than 20 values have no numeric summary.
 4. Read the results (see below).
 5. Click **Validate Network**. The FL Network node turns green.
 

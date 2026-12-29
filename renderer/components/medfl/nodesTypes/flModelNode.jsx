@@ -5,6 +5,7 @@ import { Form } from "react-bootstrap"
 import { FlowFunctionsContext } from "../../flow/context/flowFunctionsContext"
 import { Message } from "primereact/message"
 import { loadFileFromPathSync } from "../../../utilities/fileManagementUtils"
+import { POSITIVE_CLASS_WEIGHT, positiveClassWeight } from "../../../utilities/medfl/flUtils"
 import { requestBackend } from "../../../utilities/requests"
 import { toast } from "react-toastify"
 import { WorkspaceContext } from "../../workspace/workspaceContext"
@@ -138,11 +139,9 @@ const FlModelNode = ({ id, data }) => {
   }, [])
 
   useEffect(() => {
-     data.internal.settings.modelType = "nn"
-
-     
-
-    // Update the node
+    // default type of a new node: keep the saved one when the node is displayed again (scene reopened, return from a sub-scene)
+    if (data.internal.settings.modelType) return
+    data.internal.settings.modelType = "nn"
     updateNode({
       id: id,
       updatedData: data.internal
@@ -168,7 +167,8 @@ const FlModelNode = ({ id, data }) => {
             "Number of layers": bestParams.num_layers,
             "Hidden size": bestParams.hidden_size ?? bestParams.hidden_dim,
             "learning rate": bestParams.learning_rate ?? bestParams.lr,
-            optimizer: bestParams.optimizer
+            optimizer: bestParams.optimizer,
+            [POSITIVE_CLASS_WEIGHT]: bestParams.pos_weight
           }
           Object.entries(autofilled).forEach(([name, value]) => {
             if (value !== undefined) data.internal.settings[name] = value
@@ -190,6 +190,7 @@ const FlModelNode = ({ id, data }) => {
       data.internal.settings["Hidden size"] = ""
       data.internal.settings["learning rate"] = ""
       data.internal.settings["optimizer"] = ""
+      data.internal.settings[POSITIVE_CLASS_WEIGHT] = ""
       setAutofillCount((count) => count + 1)
 
       updateNode({
@@ -388,6 +389,18 @@ const FlModelNode = ({ id, data }) => {
                     />
 
                     <FlInput
+                      key={"class-weight-" + autofillCount}
+                      name={POSITIVE_CLASS_WEIGHT}
+                      settingInfos={{
+                        type: "float",
+                        tooltip: "<p>Weight of the positive samples in the loss. 1: no weighting. Above 1: missing a positive sample costs more, useful when positive samples are rare</p>"
+                      }}
+                      currentValue={positiveClassWeight(data.internal.settings)}
+                      onInputChange={onModelInputChange}
+                      setHasWarning={() => {}}
+                    />
+
+                    <FlInput
                       name="Local epochs"
                       settingInfos={{
                         type: "int",
@@ -490,6 +503,18 @@ const FlModelNode = ({ id, data }) => {
                         />
 
                         <FlInput
+                          key={"custom-class-weight-" + autofillCount}
+                          name={POSITIVE_CLASS_WEIGHT}
+                          settingInfos={{
+                            type: "float",
+                            tooltip: "<p>Weight of the positive samples in the loss. 1: no weighting. Above 1: missing a positive sample costs more, useful when positive samples are rare</p>"
+                          }}
+                          currentValue={positiveClassWeight(data.internal.settings)}
+                          onInputChange={onModelInputChange}
+                          setHasWarning={() => {}}
+                        />
+
+                        <FlInput
                           name="Local epochs"
                           settingInfos={{
                             type: "int",
@@ -549,7 +574,7 @@ const FlModelNode = ({ id, data }) => {
                   name="xgb_local_num_boost_round"
                   settingInfos={{
                     type: "int",
-                    tooltip: "<p>Number of local boosting rounds per federated round</p>"
+                    tooltip: "<p>Number of local boosting rounds per federated round. 10 if empty</p>"
                   }}
                   currentValue={data.internal.settings.xgb_local_num_boost_round || {}}
                   onInputChange={onModelInputChange}
@@ -560,7 +585,7 @@ const FlModelNode = ({ id, data }) => {
                   name="xgb_max_depth"
                   settingInfos={{
                     type: "int",
-                    tooltip: "<p>Maximum tree depth</p>"
+                    tooltip: "<p>Maximum tree depth. 6 if empty</p>"
                   }}
                   currentValue={data.internal.settings.xgb_max_depth || {}}
                   onInputChange={onModelInputChange}
@@ -571,7 +596,7 @@ const FlModelNode = ({ id, data }) => {
                   name="xgb_eta"
                   settingInfos={{
                     type: "float",
-                    tooltip: "<p>Learning rate, also called eta</p>"
+                    tooltip: "<p>Learning rate, also called eta. 0.1 if empty</p>"
                   }}
                   currentValue={data.internal.settings.xgb_eta || {}}
                   onInputChange={onModelInputChange}

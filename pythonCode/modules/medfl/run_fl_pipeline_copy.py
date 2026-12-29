@@ -127,6 +127,14 @@ def post_training_settings(config):
     return holdout, threshold, keep_model, str(custom_name or "").strip()
 
 
+def read_xgb_setting(settings, name, default):
+    """XGBoost setting of the Model node, saved as "xgb_<name>" (or "<name>"); the default when it is empty."""
+    for key in (f"xgb_{name}", name):
+        if settings.get(key) not in (None, "", {}):
+            return settings[key]
+    return default
+
+
 def read_fraction(settings, key, default):
     """Reads a split fraction of the MasterDataset node: a number in [0, 1), the MEDfl default when not set."""
     value = settings.get(key)
@@ -402,10 +410,7 @@ class GoExecScriptRunPipelineFromMEDfl(GoExecutionScript):
                 server_config = config["Network"]["server"]
 
                 task = str(
-                    xgb_model_config.get(
-                        "task",
-                        "binary",
-                    )
+                    read_xgb_setting(xgb_model_config, "task", "binary")
                 ).lower()
 
                 if task not in {"binary", "regression", "multiclass"}:
@@ -419,20 +424,11 @@ class GoExecScriptRunPipelineFromMEDfl(GoExecutionScript):
                 )
 
                 local_num_boost_round = int(
-                    xgb_model_config.get(
-                        "xgb_local_num_boost_round",
-                        xgb_model_config.get(
-                            "localNumBoostRound",
-                            1,
-                        ),
-                    )
+                    read_xgb_setting(xgb_model_config, "local_num_boost_round", 10)
                 )
 
                 threshold = float(
-                    xgb_model_config.get(
-                        "threshold",
-                        0.5,
-                    )
+                    read_xgb_setting(xgb_model_config, "threshold", xgb_model_config.get("Threshold") or 0.5)
                 )
 
                 # ---------------------------------------------------------
@@ -509,55 +505,28 @@ class GoExecScriptRunPipelineFromMEDfl(GoExecutionScript):
                 }[task]
 
                 xgb_params = {
-                    "objective": xgb_model_config.get(
-                        "objective",
-                        default_objective,
-                    ),
-                    "eval_metric": xgb_model_config.get(
-                        "eval_metric",
-                        default_eval_metric,
-                    ),
-                    "tree_method": xgb_model_config.get(
-                        "tree_method",
-                        "hist",
-                    ),
+                    "objective": read_xgb_setting(xgb_model_config, "objective", default_objective),
+                    "eval_metric": read_xgb_setting(xgb_model_config, "eval_metric", default_eval_metric),
+                    "tree_method": read_xgb_setting(xgb_model_config, "tree_method", "hist"),
                     "max_depth": int(
-                        xgb_model_config.get(
-                            "max_depth",
-                            3,
-                        )
+                        read_xgb_setting(xgb_model_config, "max_depth", 6)
                     ),
                     "eta": float(
-                        xgb_model_config.get(
-                            "eta",
-                            0.1,
-                        )
+                        read_xgb_setting(xgb_model_config, "eta", 0.1)
                     ),
                     "subsample": float(
-                        xgb_model_config.get(
-                            "subsample",
-                            1.0,
-                        )
+                        read_xgb_setting(xgb_model_config, "subsample", 1.0)
                     ),
                     "colsample_bytree": float(
-                        xgb_model_config.get(
-                            "colsample_bytree",
-                            1.0,
-                        )
+                        read_xgb_setting(xgb_model_config, "colsample_bytree", 1.0)
                     ),
                     "seed": int(
-                        xgb_model_config.get(
-                            "seed",
-                            42,
-                        )
+                        read_xgb_setting(xgb_model_config, "seed", 42)
                     ),
                     # Ray already parallelizes clients.
                     # Avoid each XGBoost process using every CPU core.
                     "nthread": int(
-                        xgb_model_config.get(
-                            "nthread",
-                            1,
-                        )
+                        read_xgb_setting(xgb_model_config, "nthread", 1)
                     ),
                 }
 
@@ -1075,9 +1044,11 @@ class GoExecScriptRunPipelineFromMEDfl(GoExecutionScript):
                         f"Choose one of Adam, SGD, RMSprop.")
                 optimizer = optimizers[optimizer_name](model.parameters(), lr=read_number('learning rate', float))
                 
-                pos_weight = torch.tensor([4])
-
-
+                # Weight of the positive samples in the loss, 1 (no weighting) when the field is empty.
+                # Written back in the settings so that the saved model records it.
+                if config['flModelNode'].get('Positive class weight') in (None, "", {}):
+                    config['flModelNode']['Positive class weight'] = 1
+                pos_weight = torch.tensor([read_number('Positive class weight', float)])
                 criterion = nn.BCEWithLogitsLoss(pos_weight=pos_weight)
 
 

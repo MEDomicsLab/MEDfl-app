@@ -48,6 +48,7 @@ Everything is saved in your workspace:
 | `EXPERIMENTS/FL/Optimization` | Hyperparameter optimization results (`.medflopt`, `.json`) |
 | `EXPERIMENTS/FL/Results` | Saved experiment results (`.medflres`, `.json`) |
 | `EXPERIMENTS/FL/Models` | Saved final models (`.medflmodel`) |
+| `EXPERIMENTS/FL/Notebooks` | Generated code, one folder per scene (`.ipynb`) |
 | `DATA/holdout` | Holdout files for the centralized holdout test (`.csv`) |
 
 The app creates these folders when it needs them.

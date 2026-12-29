@@ -29,7 +29,7 @@ Choose the method on the node:
 
 | Setting | Description |
 | --- | --- |
-| **Metric** | The score to maximize: precision, accuracy, recall or f1. |
+| **Metric** | The score to maximize: precision, accuracy, recall, f1 or AUC. |
 | **Hidden dimentions** | Hidden sizes to try, separated by commas, for example `16,32,64`. |
 | **Learning rate** | Learning rates to try, for example `0.001,0.01`. |
 | **Max epochs** | Numbers of epochs to try, for example `10,20`. |
@@ -54,6 +54,8 @@ Under **Optimisable hyperparameters**, tick each hyperparameter and give its ran
 | **Optimizer** | One or more of Adam, SGD, RMSprop |
 
 Tick and fill all of them: the app lists any missing field when you run. Optuna maximizes the **AUC** of the model.
+
+Both methods train with the **Positive class weight** of the Model node.
 
 ## Step 3. Run the optimization
 
@@ -82,7 +84,7 @@ To view them again later, double-click the `.medflopt` file in the **Explorer**.
 
 1. Open the **Model** node, with **Deactivate Transfer Learning** selected.
 2. Under **Optimization results files**, pick your `.medflopt` file.
-3. The app fills **Number of layers**, **Hidden size**, **optimizer** and **learning rate**. Check them, and set **Local epochs**.
+3. The app fills **Number of layers**, **Hidden size**, **optimizer**, **learning rate** and **Positive class weight**. Check them, and set **Local epochs**.
 4. Connect the Model node to the FL Strategy node and run the federated training.
 
 **Next:** [Post-training options](4-post-training-options.md).

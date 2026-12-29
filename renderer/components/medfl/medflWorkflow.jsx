@@ -48,6 +48,8 @@ import { defaultPostTraining, migrateScene, validatePostTraining } from "./postT
 import { isMisplaced, markMisplacedNodes } from "./misplacedNodes"
 import { Button } from "primereact/button"
 import RunPipelineModal from "./runPipelineModal"
+import { buildOptimisationConfig } from "../../utilities/medfl/optimisationConfig"
+import { buildSimulationNotebook, HELPER_FILES, HELPERS_FOLDER } from "../../utilities/medfl/simulationNotebook"
 import FlConfigModal from "./flConfigModal"
 import DBCOnfigFileModal from "./dbCOnfigFileModal.jsx"
 import FlWorflowBase from "./flWorkflowBase.jsx"
@@ -1068,6 +1070,43 @@ const MedflWorkflow = ({ setWorkflowType, workflowType }) => {
     return result
   }
 
+  /**
+   * Writes the notebook of a configuration in EXPERIMENTS/FL/Notebooks/<scene name>
+   */
+  const generateCode = async (flConfig, index) => {
+    if (!scenePath) {
+      toast.error("Save the scene first: the notebooks are saved in a folder with its name")
+      return
+    }
+    try {
+      const flFolder = Path.join(globalData["ROOT"].path, EXPERIMENTS, "FL")
+      const sceneName = Path.basename(scenePath, ".fl")
+      const { notebook, name, needsHelpers } = buildSimulationNotebook(flConfig[index], {
+        index,
+        configCount: flConfig.length,
+        sceneName,
+        modelsFolder: Path.join(flFolder, "Models")
+      })
+
+      const notebooksFolder = Path.join(flFolder, "Notebooks", sceneName)
+      await fs.promises.mkdir(notebooksFolder, { recursive: true })
+      if (needsHelpers) {
+        const isProd = process.env.NODE_ENV === "production"
+        const sourceFolder = Path.join(isProd ? process.resourcesPath : ".", "pythonCode", "modules", "medfl")
+        const helpersFolder = Path.join(notebooksFolder, HELPERS_FOLDER)
+        await fs.promises.mkdir(helpersFolder, { recursive: true })
+        for (const file of HELPER_FILES) await fs.promises.copyFile(Path.join(sourceFolder, file), Path.join(helpersFolder, file))
+      }
+      await fs.promises.writeFile(Path.join(notebooksFolder, name + ".ipynb"), notebook)
+
+      MEDDataObject.updateWorkspaceDataObject()
+      toast.success(`${name}.ipynb saved to ${notebooksFolder}`)
+    } catch (error) {
+      console.error("Failed to generate the notebook:", error)
+      toast.error(`The code of pipeline ${index + 1} could not be generated: ${error.message}`)
+    }
+  }
+
   const runFlPipeline = (flConfig, dbConfigfile) => {
     let JSONToSend = {
       flConfig: flConfig,
@@ -1228,54 +1267,11 @@ const MedflWorkflow = ({ setWorkflowType, workflowType }) => {
 
   // optimise hyperparameters
   const runFlOptimisation = (flConfig, dbConfigfile) => {
-    let optim_params
-    const optimNode = flConfig[0]["flOptimizeNode"]
-    // the node shows Grid Search until the user changes it, but saves the type only on change
-    const optimType = optimNode["optimisation Type"] || "gridSearch"
-
-    // all the fields used below are required: stop before running if one is empty
-    const isEmpty = (value) => value === undefined || value === null || String(value).trim() === "" || (Array.isArray(value) && value.length === 0)
-    const missing = []
-    const optunaRanges = ["Number of layers", "Hidden layers size", "Number of epochs", "Learning rate"]
-    const requiredFields = optimType === "optunaCentral" ? ["Optimiser", "Number of trials", "optimisation direction"] : ["Metric", "Hidden dimentions", "Learning rate", "Max epochs"]
-    if (optimType === "optunaCentral") {
-      optunaRanges.forEach((range) => {
-        const bounds = ["Min", "Max"].filter((bound) => isEmpty(optimNode[range]?.[bound]))
-        if (bounds.length > 0) missing.push(`${range} (${bounds.join(", ")})`)
-      })
-    }
-    requiredFields.forEach((field) => {
-      if (isEmpty(optimNode[field])) missing.push(field)
-    })
+    const { missing, type: optimType, params: optim_params } = buildOptimisationConfig(flConfig[0]["flOptimizeNode"], flConfig[0]["flModelNode"])
+    // all the fields are required: stop before running if one is empty
     if (missing.length > 0) {
       toast.error(`Fill these Optimize node fields: ${missing.join(" · ")}`)
       return
-    }
-
-    switch (optimType) {
-      case "optunaCentral":
-        optim_params = {
-          num_layers: { low: flConfig[0]["flOptimizeNode"]["Number of layers"]["Min"], high: flConfig[0]["flOptimizeNode"]["Number of layers"]["Max"] },
-          hidden_size: { low: flConfig[0]["flOptimizeNode"]["Hidden layers size"]["Min"], high: flConfig[0]["flOptimizeNode"]["Hidden layers size"]["Max"] },
-          num_epochs: { low: flConfig[0]["flOptimizeNode"]["Number of epochs"]["Min"], high: flConfig[0]["flOptimizeNode"]["Number of epochs"]["Max"] },
-          learning_rate: { low: flConfig[0]["flOptimizeNode"]["Learning rate"]["Min"], high: flConfig[0]["flOptimizeNode"]["Learning rate"]["Max"], log: true },
-          optimizer: flConfig[0]["flOptimizeNode"]["Optimiser"],
-          n_trials: flConfig[0]["flOptimizeNode"]["Number of trials"],
-          batch_size: { low: 8, high: 256 }
-        }
-        break
-
-      case "gridSearch":
-        optim_params = {
-          hidden_dim: flConfig[0]["flOptimizeNode"]["Hidden dimentions"].split(",").map(Number),
-          lr: flConfig[0]["flOptimizeNode"]["Learning rate"].split(",").map(Number),
-          pos_weight: [5],
-          max_epochs: flConfig[0]["flOptimizeNode"]["Max epochs"].split(",").map(Number)
-        }
-        break
-
-      default:
-        break
     }
 
     console.log("this is is the optim params", optim_params)
@@ -1397,6 +1393,7 @@ const MedflWorkflow = ({ setWorkflowType, workflowType }) => {
         configs={getConfigs(treeData, 0)}
         nodes={nodes}
         postTraining={postTraining}
+        onGenerate={generateCode}
         onRun={(flConfig, mode) => {
           // updatePipelineConfigs(ALL_CONFIGS)
           updatePipelineConfigs(flConfig)

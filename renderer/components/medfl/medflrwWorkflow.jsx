@@ -5,6 +5,7 @@ import { toast } from "react-toastify"
 import { useNodesState, useEdgesState, useReactFlow, addEdge } from "reactflow"
 import { loadJsonSync, loadJsonPath } from "../../utilities/fileManagementUtils"
 import { requestBackend } from "../../utilities/requests"
+import { fileStem, parentFolder } from "../../utilities/medfl/flUtils"
 import BtnDiv from "../flow/btnDiv"
 import ProgressBarRequests from "../generalPurpose/progressBarRequests"
 import { PageInfosContext } from "../mainPages/moduleBasics/pageInfosContext"
@@ -1155,12 +1156,9 @@ const MedflrwWorkflow = ({ setWorkflowType, workflowType, mode = "fl" }) => {
         flow.intersections = intersections
         flow.postTraining = postTraining
         if (configPath && configPath != "") {
-          // 1. grab just “fileName.exe”
-          const base = configPath.slice(configPath.lastIndexOf("/") + 1)
-          // 2. drop everything after the last “.”
-          const nameWithoutExt = base.slice(0, base.lastIndexOf("."))
+          const nameWithoutExt = fileStem(configPath)
 
-          dirPath = configPath.substring(0, configPath.lastIndexOf("/"))
+          dirPath = parentFolder(configPath)
 
           await MedDataObject.writeFileSync(flow, dirPath, nameWithoutExt, "rwfl")
 

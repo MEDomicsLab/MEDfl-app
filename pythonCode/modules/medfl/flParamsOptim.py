@@ -91,7 +91,8 @@ class GoExecScriptParamOptimFromMEDfl(GoExecutionScript):
         else:
             self.results = {
                 "data": {
-                    "Best Parameters": study.best_params,
+                    # the weight is not searched, but the other values were found with it
+                    "Best Parameters": {**study.best_params, "pos_weight": json_config['flConfig']["param_grid"].get("pos_weight", 1)},
                     "Best Score": study.best_value,
                     "Metric": json_config['flConfig']["metric"] , 
                     'opt_history' : opt_history_base64 , 

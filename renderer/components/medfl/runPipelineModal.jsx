@@ -1,13 +1,15 @@
 import { Message } from "primereact/message"
 import React, { useEffect, useState } from "react"
-import { Button, Modal, Tab, Tabs } from "react-bootstrap"
+import { Button, Form, Modal, Tab, Tabs } from "react-bootstrap"
+import { FaCode } from "react-icons/fa"
 import { JsonView, allExpanded } from "react-json-view-lite"
 import "react-json-view-lite/dist/index.css"
 import { buildPostTrainingConfig } from "./postTraining/postTraining"
 import { DP_DEFAULTS } from "./nodesTypes/flServerNode"
 
-const RunPipelineModal = ({ show, onHide, configs, nodes, onRun, postTraining }) => {
+const RunPipelineModal = ({ show, onHide, configs, nodes, onRun, onGenerate, postTraining }) => {
   const [experimentConfig, setConfig] = useState(null)
+  const [configToCode, setConfigToCode] = useState(0)
 
   const getConfigInfos = () => {
     console.log("this is the nodes", configs)
@@ -30,6 +32,7 @@ const RunPipelineModal = ({ show, onHide, configs, nodes, onRun, postTraining })
 
   useEffect(() => {
     setConfig(null)
+    setConfigToCode(0)
   }, [show])
 
   const getNodeById = (id) => {
@@ -157,6 +160,26 @@ const RunPipelineModal = ({ show, onHide, configs, nodes, onRun, postTraining })
         </Modal.Header>
 
         <Modal.Body>
+          {experimentConfig?.length > 0 && (
+            <div className="d-flex justify-content-between align-items-center bg-light p-3 rounded mb-3 border">
+              <div>
+                <h5 className="mb-1">Generate code</h5>
+                <p className="text-muted mb-0">Save a configuration as a Jupyter notebook</p>
+              </div>
+              <div className="d-flex gap-3 w-50">
+                <Form.Select aria-label="Configuration to generate" value={configToCode} onChange={(e) => setConfigToCode(Number(e.target.value))}>
+                  {experimentConfig.map((_, index) => (
+                    <option key={index} value={index}>
+                      Pipeline {index + 1}
+                    </option>
+                  ))}
+                </Form.Select>
+                <Button variant="outline-primary" className="w-100" onClick={() => onGenerate(experimentConfig, configToCode)}>
+                  Generate Code <FaCode />
+                </Button>
+              </div>
+            </div>
+          )}
           {experimentConfig?.length > 0 ? (
             <Tabs defaultActiveKey="conf0" id="uncontrolled-tab-example" className="mb-3">
               {experimentConfig?.map((config, index) => {
